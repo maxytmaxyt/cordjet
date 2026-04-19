@@ -21,9 +21,15 @@ Do not commit raw npm tokens to the repository. Store the token as the `NPM_TOKE
 # Package Module Support
 
 - The package now supports CommonJS through `index.js` and ESM through `index.mjs`.
-- `package.json` exposes conditional exports for the root package and the `logger`, `discord-errors`, and `terminal` subpaths.
+- `package.json` exposes conditional exports for the root package and the `logger`, `discord-errors`, `terminal`, and `runtime-checks` subpaths.
 - TypeScript declarations are provided through `*.d.ts` files for root and subpath imports.
 - `npm test` verifies both CommonJS and ESM entrypoints.
+
+# Runtime Checks
+
+- `runtime-checks.js` provides Gradle-style runtime validation with pass/warn/fail checks, formatted reporting, and `RuntimeCheckError`.
+- `startAll()` runs runtime checks before enabling the Discord error interpreter and terminal.
+- `npm start` runs the runtime checks directly.
 
 # GitHub Export
 

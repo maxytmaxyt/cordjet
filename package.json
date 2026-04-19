@@ -1,7 +1,7 @@
 {
   "name": "max-private-npm-package",
-  "version": "1.1.0",
-  "description": "A powerful utility to translate cryptic Discord API error codes into human-readable messages with an integrated terminal and logger.",
+  "version": "1.2.0",
+  "description": "A powerful utility to translate cryptic Discord API error codes into human-readable messages with an integrated terminal, logger, and professional runtime checks.",
   "main": "./index.js",
   "module": "./index.mjs",
   "types": "./index.d.ts",
@@ -30,6 +30,12 @@
       "require": "./terminal.js",
       "default": "./terminal.mjs"
     },
+    "./runtime-checks": {
+      "types": "./runtime-checks.d.ts",
+      "import": "./runtime-checks.mjs",
+      "require": "./runtime-checks.js",
+      "default": "./runtime-checks.mjs"
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
@@ -42,6 +48,9 @@
       ],
       "terminal": [
         "./terminal.d.ts"
+      ],
+      "runtime-checks": [
+        "./runtime-checks.d.ts"
       ],
       "*": [
         "./index.d.ts"
@@ -61,15 +70,20 @@
     "terminal.js",
     "terminal.mjs",
     "terminal.d.ts",
+    "runtime-checks.js",
+    "runtime-checks.mjs",
+    "runtime-checks.d.ts",
+    "scripts/run-runtime-checks.js",
     "README.MD",
     "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
-    "start": "node index.js",
-    "test": "npm run verify:cjs && npm run verify:esm",
+    "start": "npm run runtime:check",
+    "test": "npm run verify:cjs && npm run verify:esm && npm run runtime:check",
     "verify:cjs": "node scripts/verify-cjs.js",
     "verify:esm": "node scripts/verify-esm.mjs",
+    "runtime:check": "node scripts/run-runtime-checks.js",
     "pack:dry-run": "npm pack --dry-run"
   },
   "keywords": [
@@ -80,6 +94,7 @@
     "logger",
     "api-errors",
     "translator",
+    "runtime-checks",
     "esm",
     "commonjs",
     "typescript"

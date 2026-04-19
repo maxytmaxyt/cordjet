@@ -5,6 +5,7 @@ Ein kleines Node.js Utility-Package für Discord-Projekte:
 - übersetzt häufige Discord API Error-Codes in lesbare Meldungen
 - bietet einen farbigen Logger für strukturierte Konsolenausgaben
 - enthält optional ein Terminal-Interface für laufende Prozesse
+- enthält professionelle Runtime-Checks wie bei einem Build-Tool
 - funktioniert mit CommonJS, ESM, TypeScript und Subpath-Imports
 
 ## Installation
@@ -16,8 +17,9 @@ npm install max-private-npm-package
 ## CommonJS
 
 ```js
-const { logger, discordError, terminal, startAll } = require('max-private-npm-package');
+const { logger, discordError, runtimeChecks, terminal, startAll } = require('max-private-npm-package');
 
+runtimeChecks.runRuntimeChecks();
 discordError.init();
 logger.success('Bot ist bereit.', 'BOT');
 ```
@@ -25,8 +27,9 @@ logger.success('Bot ist bereit.', 'BOT');
 ## ESM
 
 ```js
-import tools, { logger, discordError, terminal, startAll } from 'max-private-npm-package';
+import tools, { logger, discordError, runtimeChecks, terminal, startAll } from 'max-private-npm-package';
 
+runtimeChecks.runRuntimeChecks();
 discordError.init();
 logger.info('Discord Error Translator aktiv.', 'INIT');
 ```
@@ -52,6 +55,7 @@ const logger = require('max-private-npm-package/logger');
 ```js
 import logger from 'max-private-npm-package/logger';
 import discordError from 'max-private-npm-package/discord-errors';
+import runtimeChecks from 'max-private-npm-package/runtime-checks';
 import terminal from 'max-private-npm-package/terminal';
 ```
 
@@ -76,9 +80,28 @@ import terminal from 'max-private-npm-package/terminal';
 
 - `terminal.initTerminal()`
 
+### `runtimeChecks`
+
+- `runtimeChecks.runRuntimeChecks(options?)`
+- `runtimeChecks.formatRuntimeReport(report)`
+- `runtimeChecks.printRuntimeReport(report, output?)`
+- `runtimeChecks.RuntimeCheckError`
+
+```js
+const { runtimeChecks } = require('max-private-npm-package');
+
+const report = runtimeChecks.runRuntimeChecks({
+  strict: false
+});
+
+if (!report.ok) {
+  process.exit(1);
+}
+```
+
 ### `startAll()`
 
-Startet Error-Translator, Terminal und Logger gemeinsam.
+Führt zuerst Runtime-Checks aus und startet danach Error-Translator, Terminal und Logger gemeinsam.
 
 ```js
 const { startAll } = require('max-private-npm-package');
@@ -96,10 +119,12 @@ startAll();
 | Default Import | unterstützt |
 | Named Import | unterstützt |
 | Subpath Import | unterstützt |
+| Runtime Checks | unterstützt |
 
 ## Entwicklung
 
 ```bash
 npm test
+npm run runtime:check
 npm run pack:dry-run
 ```
