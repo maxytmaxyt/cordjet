@@ -88,6 +88,19 @@ async function createRepository() {
   }
 }
 
+async function getExistingRemoteRepository() {
+  try {
+    const remoteUrl = run("git", ["remote", "get-url", "github-sync"]);
+    const match = remoteUrl.match(/github\.com[:/](.+?)\/(.+?)(?:\.git)?$/);
+    if (!match) return null;
+    const owner = match[1];
+    const repoName = match[2];
+    return await github("GET", `/repos/${owner}/${repoName}`);
+  } catch {
+    return null;
+  }
+}
+
 function ensureGitReady() {
   const gitDir = path.join(root, ".git");
   if (!fs.existsSync(gitDir)) {
@@ -145,7 +158,7 @@ function commitProjectState() {
 function pushRepository(repo, branch) {
   const remoteName = "github-sync";
   const remoteUrl = repo.clone_url;
-  const authHeader = `http.https://github.com/.extraheader=AUTHORIZATION: bearer ${token}`;
+  const pushUrl = remoteUrl.replace("https://", `https://x-access-token:${encodeURIComponent(token)}@`);
 
   try {
     run("git", ["remote", "get-url", remoteName]);
@@ -154,15 +167,21 @@ function pushRepository(repo, branch) {
     run("git", ["remote", "add", remoteName, remoteUrl]);
   }
 
-  run("git", ["-c", authHeader, "push", "-u", remoteName, branch], { stdio: "pipe" });
+  run("git", ["push", "-u", pushUrl, branch], { stdio: "pipe" });
 }
 
 async function main() {
-  console.log("Erstelle neues GitHub-Repository...");
-  const repo = await createRepository();
-  console.log(`Repository erstellt: ${repo.html_url}`);
   console.log("Bereite Git-Commit vor...");
   ensureGitReady();
+  const existingRepo = await getExistingRemoteRepository();
+  let repo = existingRepo;
+  if (repo) {
+    console.log(`Nutze vorhandenes Repository: ${repo.html_url}`);
+  } else {
+    console.log("Erstelle neues GitHub-Repository...");
+    repo = await createRepository();
+    console.log(`Repository erstellt: ${repo.html_url}`);
+  }
   const branch = commitProjectState();
   console.log(`Pushe Branch ${branch} nach GitHub...`);
   pushRepository(repo, branch);
