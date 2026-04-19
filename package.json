@@ -1,11 +1,76 @@
 {
   "name": "max-private-npm-package",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A powerful utility to translate cryptic Discord API error codes into human-readable messages with an integrated terminal and logger.",
-  "main": "index.js",
+  "main": "./index.js",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js",
+      "default": "./index.mjs"
+    },
+    "./logger": {
+      "types": "./logger.d.ts",
+      "import": "./logger.mjs",
+      "require": "./logger.js",
+      "default": "./logger.mjs"
+    },
+    "./discord-errors": {
+      "types": "./discord-errors.d.ts",
+      "import": "./discord-errors.mjs",
+      "require": "./discord-errors.js",
+      "default": "./discord-errors.mjs"
+    },
+    "./terminal": {
+      "types": "./terminal.d.ts",
+      "import": "./terminal.mjs",
+      "require": "./terminal.js",
+      "default": "./terminal.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "logger": [
+        "./logger.d.ts"
+      ],
+      "discord-errors": [
+        "./discord-errors.d.ts"
+      ],
+      "terminal": [
+        "./terminal.d.ts"
+      ],
+      "*": [
+        "./index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "logger.js",
+    "logger.mjs",
+    "logger.d.ts",
+    "discord-errors.js",
+    "discord-errors.mjs",
+    "discord-errors.d.ts",
+    "terminal.js",
+    "terminal.mjs",
+    "terminal.d.ts",
+    "README.MD",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "scripts": {
-    "test": "echo \"Error: no test info yet\" && exit 1",
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "npm run verify:cjs && npm run verify:esm",
+    "verify:cjs": "node scripts/verify-cjs.js",
+    "verify:esm": "node scripts/verify-esm.mjs",
+    "pack:dry-run": "npm pack --dry-run"
   },
   "keywords": [
     "discord",
@@ -14,11 +79,14 @@
     "terminal",
     "logger",
     "api-errors",
-    "translator"
+    "translator",
+    "esm",
+    "commonjs",
+    "typescript"
   ],
   "author": "Max",
   "license": "MIT",
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=14.17.0"
   }
 }

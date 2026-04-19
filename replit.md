@@ -18,6 +18,13 @@ Do not commit raw npm tokens to the repository. Store the token as the `NPM_TOKE
 - Node.js 20 via Replit modules
 - Start command: `npm start`
 
+# Package Module Support
+
+- The package now supports CommonJS through `index.js` and ESM through `index.mjs`.
+- `package.json` exposes conditional exports for the root package and the `logger`, `discord-errors`, and `terminal` subpaths.
+- TypeScript declarations are provided through `*.d.ts` files for root and subpath imports.
+- `npm test` verifies both CommonJS and ESM entrypoints.
+
 # GitHub Export
 
 - `scripts/push-to-github.js` creates a new GitHub repository through the GitHub API and pushes the current project state.
