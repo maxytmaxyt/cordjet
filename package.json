@@ -1,7 +1,7 @@
 {
   "name": "max-private-npm-package",
-  "version": "2.0.0",
-  "description": "All-in-one zero-dependency Node.js & Discord developer toolkit: 20 modules (Discord error interpreter, structured logger, interactive terminal, runtime checks, webhooks, snowflakes, permissions, .env validator, LRU cache, atomic JSON store, retry/circuit-breaker, cron scheduler, health server, crypto, schema validator, event bus, HTTP client, CLI).",
+  "version": "2.1.0",
+  "description": "All-in-one zero-dependency Node.js & Rapid Discord Bot Toolkit: 23 modules (declarative Slash Commands, Components V2, 1-line Pagination/Confirm/Modals, REST Command Deployer, Discord Error Interpreter, Logger, Terminal, Runtime Checks, Webhooks, Env, LRU Cache, Atomic Store, Retry, Cron, Health, Crypto, Validator, Events, HTTP, CLI).",
   "main": "./src/index.js",
   "module": "./esm/index.mjs",
   "types": "./types/index.d.ts",
@@ -52,6 +52,24 @@
       "import": "./esm/discord-utils.mjs",
       "require": "./src/discord-utils.js",
       "default": "./esm/discord-utils.mjs"
+    },
+    "./discord-components": {
+      "types": "./types/discord-components.d.ts",
+      "import": "./esm/discord-components.mjs",
+      "require": "./src/discord-components.js",
+      "default": "./esm/discord-components.mjs"
+    },
+    "./discord-interactions": {
+      "types": "./types/discord-interactions.d.ts",
+      "import": "./esm/discord-interactions.mjs",
+      "require": "./src/discord-interactions.js",
+      "default": "./esm/discord-interactions.mjs"
+    },
+    "./discord-bot": {
+      "types": "./types/discord-bot.d.ts",
+      "import": "./esm/discord-bot.mjs",
+      "require": "./src/discord-bot.js",
+      "default": "./esm/discord-bot.mjs"
     },
     "./webhook": {
       "types": "./types/webhook.d.ts",
@@ -152,6 +170,9 @@
       "terminal": ["./types/terminal.d.ts"],
       "runtime-checks": ["./types/runtime-checks.d.ts"],
       "discord-utils": ["./types/discord-utils.d.ts"],
+      "discord-components": ["./types/discord-components.d.ts"],
+      "discord-interactions": ["./types/discord-interactions.d.ts"],
+      "discord-bot": ["./types/discord-bot.d.ts"],
       "webhook": ["./types/webhook.d.ts"],
       "cooldown": ["./types/cooldown.d.ts"],
       "env": ["./types/env.d.ts"],
@@ -168,6 +189,14 @@
       "http": ["./types/http.d.ts"],
       "cli": ["./types/cli.d.ts"],
       "*": ["./types/index.d.ts"]
+    }
+  },
+  "peerDependencies": {
+    "discord.js": ">=14.25.0"
+  },
+  "peerDependenciesMeta": {
+    "discord.js": {
+      "optional": true
     }
   },
   "files": [
@@ -195,6 +224,11 @@
   "keywords": [
     "discord",
     "discord.js",
+    "discord-bot",
+    "slash-commands",
+    "components-v2",
+    "pagination",
+    "modals",
     "error-handler",
     "discord-errors",
     "webhook",
@@ -227,6 +261,6 @@
   "author": "Max",
   "license": "MIT",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   }
 }

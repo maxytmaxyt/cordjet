@@ -3,6 +3,9 @@ import discordError, { type DiscordErrorInitOptions } from './discord-errors';
 import terminal, { type TerminalController, type TerminalOptions } from './terminal';
 import runtimeChecks, { type RuntimeCheckOptions, type RuntimeCheckReport } from './runtime-checks';
 import discordUtils from './discord-utils';
+import discordComponents from './discord-components';
+import discordInteractions from './discord-interactions';
+import discordBot from './discord-bot';
 import webhook from './webhook';
 import cooldown from './cooldown';
 import env from './env';
@@ -25,6 +28,9 @@ export {
   terminal,
   runtimeChecks,
   discordUtils,
+  discordComponents,
+  discordInteractions,
+  discordBot,
   webhook,
   cooldown,
   env,
@@ -65,6 +71,9 @@ declare const api: {
   terminal: typeof terminal;
   runtimeChecks: typeof runtimeChecks;
   discordUtils: typeof discordUtils;
+  discordComponents: typeof discordComponents;
+  discordInteractions: typeof discordInteractions;
+  discordBot: typeof discordBot;
   webhook: typeof webhook;
   cooldown: typeof cooldown;
   env: typeof env;

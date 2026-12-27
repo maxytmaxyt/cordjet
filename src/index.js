@@ -5,6 +5,9 @@ const discordError = require('./discord-errors.js');
 const terminal = require('./terminal.js');
 const runtimeChecks = require('./runtime-checks.js');
 const discordUtils = require('./discord-utils.js');
+const discordComponents = require('./discord-components.js');
+const discordInteractions = require('./discord-interactions.js');
+const discordBot = require('./discord-bot.js');
 const webhook = require('./webhook.js');
 const cooldown = require('./cooldown.js');
 const env = require('./env.js');
@@ -52,7 +55,7 @@ function startAll(options = {}) {
     }, { priority: -10 });
   }
 
-  logger.success('All systems (Error-Translator, Terminal, Logger, Toolkit) active.', 'INIT');
+  logger.success('All systems (Error-Translator, Terminal, Logger, Rapid Discord Bot Toolkit) active.', 'INIT');
 
   return {
     report,
@@ -73,6 +76,9 @@ module.exports = {
   runtimeChecks,
   terminal,
   discordUtils,
+  discordComponents,
+  discordInteractions,
+  discordBot,
   webhook,
   cooldown,
   env,

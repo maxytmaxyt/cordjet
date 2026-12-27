@@ -10,9 +10,10 @@ const { parseArgv, formatTable, formatBox, formatKeyValue, ansi } = tools.cli;
 
 function printHelp() {
   console.log(formatBox([
-    `${ansi.bold(`max-tools v${pkg.version}`)} — Developer & Discord Bot CLI Toolkit`,
+    `${ansi.bold(`max-tools v${pkg.version}`)} — Rapid Discord Bot & Node.js CLI Toolkit`,
     '',
     'Commands:',
+    '  init-bot [dir] [--lang de|en]           Scaffold a modern 2026 Discord Bot (discord.js 14.29+)',
     '  check [--strict] [--json] [--md]        Run runtime preflight diagnostics',
     '  discord-error <code> [--lang de|en]     Explain a Discord REST/Gateway/HTTP error',
     '  discord-error search <query>            Search 170+ Discord error codes',
@@ -24,7 +25,192 @@ function printHelp() {
     '  token [--bytes 32] [--uuid]             Generate a secure random token or UUID',
     '  hash <text> [--alg sha256]              Compute cryptographic hash',
     '  terminal                                Launch the interactive dev terminal'
-  ], { title: 'MAX-PRIVATE-NPM-PACKAGE', borderColor: 'cyan' }));
+  ], { title: 'MAX-TOOLS CLI', borderColor: 'cyan' }));
+}
+
+function scaffoldBot(targetDir, locale = 'de') {
+  const dir = path.resolve(process.cwd(), targetDir || 'my-discord-bot');
+  const botName = path.basename(dir).toLowerCase().replace(/[^a-z0-9-_]/g, '-') || 'my-discord-bot';
+
+  fs.mkdirSync(path.join(dir, 'commands'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'events'), { recursive: true });
+
+  const botPkg = {
+    name: botName,
+    version: '1.0.0',
+    private: true,
+    main: 'index.js',
+    scripts: {
+      start: 'node index.js',
+      dev: 'node --watch index.js',
+      deploy: 'node deploy.js'
+    },
+    dependencies: {
+      'discord.js': '^14.29.0',
+      [pkg.name]: `^${pkg.version}`
+    },
+    engines: {
+      node: '>=22.0.0'
+    }
+  };
+
+  const envExample = [
+    '# Discord Bot Credentials (https://discord.com/developers/applications)',
+    'DISCORD_TOKEN=your_bot_token_here',
+    'DISCORD_CLIENT_ID=your_application_client_id',
+    '# Optional: instant guild slash command sync during development',
+    'DEV_GUILD_ID=',
+    'LOG_LEVEL=info',
+    ''
+  ].join('\n');
+
+  const indexJs = `'use strict';
+
+const path = require('path');
+const { Client, GatewayIntentBits } = require('discord.js');
+const { env, discordBot, logger } = require('${pkg.name}');
+
+env.loadEnvFile();
+const config = env.validateEnv({
+  DISCORD_TOKEN: env.discordToken(),
+  DISCORD_CLIENT_ID: env.snowflake(),
+  DEV_GUILD_ID: env.snowflake().optional()
+});
+
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds]
+});
+
+const bot = discordBot.createBot({
+  client,
+  locale: '${locale}',
+  commandsDir: path.join(__dirname, 'commands'),
+  eventsDir: path.join(__dirname, 'events'),
+  autoDeploy: true,
+  deployOptions: {
+    clientId: config.DISCORD_CLIENT_ID,
+    guildId: config.DEV_GUILD_ID,
+    cacheFile: path.join(__dirname, '.command-deploy-cache.json')
+  }
+});
+
+bot.start(config.DISCORD_TOKEN).catch((err) => {
+  logger.fatal(err, 'BOOT');
+  process.exit(1);
+});
+`;
+
+  const pingCmd = `'use strict';
+
+const { discordBot, discordComponents: ui } = require('${pkg.name}');
+
+module.exports = discordBot.defineCommand({
+  name: 'ping',
+  description: '${locale === 'de' ? 'Zeigt die aktuelle Bot-Latenz im modernen Components-V2-Design' : 'Shows current bot latency using Discord Components V2'}',
+  cooldown: '3s',
+  async run(ctx) {
+    const ping = Math.max(0, Math.round(ctx.client.ws.ping));
+    await ctx.reply(ui.v2Message([
+      ui.container([
+        ui.text('### 🏓 Pong!'),
+        ui.separator(),
+        ui.text(\`Gateway Ping: **\${ping}ms** · Node **\${process.version}**\`)
+      ], { color: 'Blurple' })
+    ], { ephemeral: true }));
+  }
+});
+`;
+
+  const demoCmd = `'use strict';
+
+const { discordBot } = require('${pkg.name}');
+
+module.exports = discordBot.defineCommand({
+  name: 'demo',
+  description: '${locale === 'de' ? 'Demonstriert 1-Zeilen Confirm, Pagination & Modals' : 'Demonstrates 1-line Confirm, Pagination & Modals'}',
+  subcommands: {
+    confirm: {
+      description: '${locale === 'de' ? 'Testet einen 1-Zeilen Bestätigungsdialog' : 'Tests a 1-line confirmation dialog'}',
+      async run(ctx) {
+        const ok = await ctx.confirm('${locale === 'de' ? 'Möchtest du die Demo-Aktion ausführen?' : 'Do you want to run the demo action?'}', { danger: true });
+        if (ok) await ctx.success('${locale === 'de' ? 'Bestätigt!' : 'Confirmed!'}', { ephemeral: true });
+        else await ctx.info('${locale === 'de' ? 'Abgebrochen.' : 'Cancelled.'}', { ephemeral: true });
+      }
+    },
+    pages: {
+      description: '${locale === 'de' ? 'Testet 1-Zeilen Button-Pagination' : 'Tests 1-line button pagination'}',
+      async run(ctx) {
+        const items = Array.from({ length: 24 }, (_, i) => \`Demo-Eintrag #\${i + 1}\`);
+        await ctx.paginateItems(items, { title: 'Demo Liste', perPage: 6 });
+      }
+    },
+    feedback: {
+      description: '${locale === 'de' ? 'Testet ein 1-Zeilen Modal-Formular' : 'Tests a 1-line modal form'}',
+      async run(ctx) {
+        const res = await ctx.promptModal({
+          title: 'Feedback',
+          fields: [
+            { id: 'topic', label: '${locale === 'de' ? 'Thema' : 'Topic'}', style: 'short', required: true },
+            { id: 'details', label: '${locale === 'de' ? 'Nachricht' : 'Message'}', style: 'paragraph', required: true }
+          ]
+        });
+        if (res.submitted) {
+          await res.submission.reply({ content: \`✅ **\${res.values.topic}**: \${res.values.details}\`, flags: 64 });
+        }
+      }
+    }
+  }
+});
+`;
+
+  const readyEvent = `'use strict';
+
+const { discordBot } = require('${pkg.name}');
+
+module.exports = discordBot.defineEvent({
+  name: 'clientReady',
+  once: true,
+  run(client, { logger }) {
+    logger.success(\`Eingeloggt als \${client.user.tag} auf \${client.guilds.cache.size} Server(n)!\`, 'READY');
+  }
+});
+`;
+
+  const deployJs = `'use strict';
+
+const path = require('path');
+const { env, discordBot, logger } = require('${pkg.name}');
+
+env.loadEnvFile();
+const config = env.validateEnv({
+  DISCORD_TOKEN: env.discordToken(),
+  DISCORD_CLIENT_ID: env.snowflake(),
+  DEV_GUILD_ID: env.snowflake().optional()
+});
+
+(async () => {
+  const commands = await discordBot.loadCommandsFromDir(path.join(__dirname, 'commands'));
+  const res = await discordBot.deployCommands({
+    token: config.DISCORD_TOKEN,
+    clientId: config.DISCORD_CLIENT_ID,
+    guildId: config.DEV_GUILD_ID,
+    commands,
+    force: true
+  });
+  logger.success(\`Deployed \${res.count} slash command(s) successfully.\`, 'DEPLOY');
+})();
+`;
+
+  fs.writeFileSync(path.join(dir, 'package.json'), `${JSON.stringify(botPkg, null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, '.env.example'), envExample);
+  fs.writeFileSync(path.join(dir, '.gitignore'), 'node_modules/\n.env\n.command-deploy-cache.json\n');
+  fs.writeFileSync(path.join(dir, 'index.js'), indexJs);
+  fs.writeFileSync(path.join(dir, 'deploy.js'), deployJs);
+  fs.writeFileSync(path.join(dir, 'commands', 'ping.js'), pingCmd);
+  fs.writeFileSync(path.join(dir, 'commands', 'demo.js'), demoCmd);
+  fs.writeFileSync(path.join(dir, 'events', 'ready.js'), readyEvent);
+
+  return { dir, botName, files: ['package.json', '.env.example', '.gitignore', 'index.js', 'deploy.js', 'commands/ping.js', 'commands/demo.js', 'events/ready.js'] };
 }
 
 function main() {
@@ -45,6 +231,26 @@ function main() {
   }
 
   switch (command) {
+    case 'init-bot': {
+      const created = scaffoldBot(positionals[1], flags.lang === 'en' ? 'en' : 'de');
+      if (flags.json) {
+        console.log(JSON.stringify(created, null, 2));
+      } else {
+        console.log(formatBox([
+          `Bot project created at: ${created.dir}`,
+          '',
+          'Files generated:',
+          ...created.files.map((f) => `  ✓ ${f}`),
+          '',
+          'Next steps:',
+          `  cd ${path.basename(created.dir)}`,
+          '  cp .env.example .env',
+          '  npm install && npm run dev'
+        ], { title: 'RAPID DISCORD BOT SCAFFOLDED', borderColor: 'green' }));
+      }
+      break;
+    }
+
     case 'check': {
       const format = flags.json ? 'json' : (flags.md ? 'markdown' : 'text');
       const report = tools.runtimeChecks.runRuntimeChecks({

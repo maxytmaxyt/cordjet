@@ -1,0 +1,31 @@
+import mod from '../src/discord-components.js';
+
+export const COMPONENT_TYPES = mod.COMPONENT_TYPES;
+export const BUTTON_STYLES = mod.BUTTON_STYLES;
+export const TEXT_INPUT_STYLES = mod.TEXT_INPUT_STYLES;
+export const MESSAGE_FLAGS = mod.MESSAGE_FLAGS;
+export const CV2_LIMITS = mod.CV2_LIMITS;
+export const button = mod.button;
+export const row = mod.row;
+export const stringSelect = mod.stringSelect;
+export const userSelect = mod.userSelect;
+export const roleSelect = mod.roleSelect;
+export const channelSelect = mod.channelSelect;
+export const mentionableSelect = mod.mentionableSelect;
+export const text = mod.text;
+export const thumbnail = mod.thumbnail;
+export const section = mod.section;
+export const separator = mod.separator;
+export const gallery = mod.gallery;
+export const file = mod.file;
+export const container = mod.container;
+export const label = mod.label;
+export const modal = mod.modal;
+export const validateV2Components = mod.validateV2Components;
+export const v2Message = mod.v2Message;
+export const encodeCustomId = mod.encodeCustomId;
+export const decodeCustomId = mod.decodeCustomId;
+export const ComponentRouter = mod.ComponentRouter;
+export const createComponentRouter = mod.createComponentRouter;
+
+export default mod;

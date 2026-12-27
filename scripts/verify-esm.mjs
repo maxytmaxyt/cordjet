@@ -5,6 +5,9 @@ import pkg, {
   terminal,
   runtimeChecks,
   discordUtils,
+  discordComponents,
+  discordInteractions,
+  discordBot,
   webhook,
   cooldown,
   env,
@@ -28,6 +31,9 @@ import discordErrorSub, { logFriendlyError, explainError } from 'max-private-npm
 import terminalSub, { initTerminal } from 'max-private-npm-package/terminal';
 import runtimeChecksSub, { runRuntimeChecks, runRuntimeChecksAsync } from 'max-private-npm-package/runtime-checks';
 import discordUtilsSub, { parseSnowflake, splitMessage } from 'max-private-npm-package/discord-utils';
+import discordComponentsSub, { v2Message, container, ComponentRouter } from 'max-private-npm-package/discord-components';
+import discordInteractionsSub, { smartReply, confirm, paginateItems, promptModal } from 'max-private-npm-package/discord-interactions';
+import discordBotSub, { defineCommand, defineEvent, deployCommands, createBot } from 'max-private-npm-package/discord-bot';
 import webhookSub, { EmbedBuilder, createWebhookClient } from 'max-private-npm-package/webhook';
 import cooldownSub, { CooldownManager, RateLimiter } from 'max-private-npm-package/cooldown';
 import envSub, { validateEnv, parseEnv } from 'max-private-npm-package/env';
@@ -46,16 +52,20 @@ import cliSub, { parseArgv, formatTable, ansi } from 'max-private-npm-package/cl
 
 const checks = [
   pkg.startAll, startAll, logger.info, discordError.init, terminal.initTerminal,
-  runtimeChecks.runRuntimeChecks, discordUtils.parseSnowflake, webhook.EmbedBuilder,
-  cooldown.CooldownManager, env.validateEnv, cache.Cache, store.JsonStore,
-  asyncUtils.retry, scheduler.parseCron, health.createHealthServer, lifecycle.createLifecycle,
-  cryptoUtils.encrypt, validator.v.string, events.createEventBus, time.parseDuration,
-  http.createHttpClient, cli.formatTable,
+  runtimeChecks.runRuntimeChecks, discordUtils.parseSnowflake,
+  discordComponents.v2Message, discordInteractions.confirm, discordBot.createBot,
+  webhook.EmbedBuilder, cooldown.CooldownManager, env.validateEnv, cache.Cache,
+  store.JsonStore, asyncUtils.retry, scheduler.parseCron, health.createHealthServer,
+  lifecycle.createLifecycle, cryptoUtils.encrypt, validator.v.string, events.createEventBus,
+  time.parseDuration, http.createHttpClient, cli.formatTable,
   loggerSub.info, info, createLogger,
   discordErrorSub.logFriendlyError, logFriendlyError, explainError,
   terminalSub.initTerminal, initTerminal,
   runtimeChecksSub.runRuntimeChecks, runRuntimeChecks, runRuntimeChecksAsync,
   discordUtilsSub.parseSnowflake, parseSnowflake, splitMessage,
+  discordComponentsSub.v2Message, v2Message, container, ComponentRouter,
+  discordInteractionsSub.confirm, smartReply, confirm, paginateItems, promptModal,
+  discordBotSub.createBot, defineCommand, defineEvent, deployCommands, createBot,
   webhookSub.EmbedBuilder, EmbedBuilder, createWebhookClient,
   cooldownSub.CooldownManager, CooldownManager, RateLimiter,
   envSub.validateEnv, validateEnv, parseEnv,
@@ -77,4 +87,4 @@ for (const fn of checks) {
   assert.strictEqual(typeof fn, 'function');
 }
 
-console.log('ESM root + all 20 subpath default & named exports verified.');
+console.log('ESM root + all 23 subpath default & named exports verified.');

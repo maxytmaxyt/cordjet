@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.1.0] - 2026-12-27
+
+### Rapid Discord Bot Development Layer (80–90% Less Boilerplate!)
+- **`discord-components`**: Declarative builders for **Discord Components V2 (2025/2026 API v10)** (`container`, `section`, `text`, `thumbnail`, `gallery`, `separator`, `file`, `v2Message` with automatic `IS_COMPONENTS_V2 = 32768` flag & 40-component / 4000-char validator), classic & 2026 **Modal Label (`type: 18`)** builders, plus `encodeCustomId`/`decodeCustomId` and `ComponentRouter`.
+- **`discord-interactions`**: 1-line interactive helpers eliminating collector/modal boilerplate — `smartReply` (modern `MessageFlags.Ephemeral`, never hits `40060`), `replySuccess`/`replyError`/`replyWarn`/`replyInfo`, `confirm()` (`Promise<boolean>`), `paginate()`, `paginateItems()`, `promptModal()`, and `selectPrompt()`.
+- **`discord-bot`**: Declarative `defineCommand` (with subcommands, options, permissions, cooldowns, owner/guild guards, auto-defer, autocomplete), `defineEvent`, zero-dependency REST v10 `deployCommands` with SHA-256 diff caching, recursive CJS/ESM `loadCommandsFromDir`/`loadEventsFromDir`, and `createBot` all-in-one controller.
+- **`max-tools init-bot [dir]`**: Scaffolds a ready-to-run 2026 Discord bot using `discord.js@^14.29.0`, Components V2, auto-deploy, and 1-line interactive demo commands.
+- **Latest Dec 2026 Standards**: Updated `engines.node` to `>=22.0.0` (Node 22/24/26 LTS), optional `peerDependencies` for `discord.js >=14.25.0`, and GitHub Actions CI to `actions/checkout@v7`, `actions/setup-node@v7`, and Node `[22.x, 24.x, 26.x]`.
+
 ## [2.0.0] - 2026-12-27
 
 ### Consolidated & Rebuilt from the Ground Up
