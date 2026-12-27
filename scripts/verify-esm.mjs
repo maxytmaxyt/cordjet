@@ -8,6 +8,8 @@ import pkg, {
   discordComponents,
   discordInteractions,
   discordBot,
+  discordAuth,
+  dashboard,
   webhook,
   cooldown,
   env,
@@ -34,6 +36,8 @@ import discordUtilsSub, { parseSnowflake, splitMessage } from 'max-private-npm-p
 import discordComponentsSub, { v2Message, container, ComponentRouter } from 'max-private-npm-package/discord-components';
 import discordInteractionsSub, { smartReply, confirm, paginateItems, promptModal } from 'max-private-npm-package/discord-interactions';
 import discordBotSub, { defineCommand, defineEvent, deployCommands, createBot } from 'max-private-npm-package/discord-bot';
+import discordAuthSub, { createDiscordAuth, generatePkcePair } from 'max-private-npm-package/discord-auth';
+import dashboardSub, { createDashboardServer, startBotWithDashboard, detectHostingEnv } from 'max-private-npm-package/dashboard';
 import webhookSub, { EmbedBuilder, createWebhookClient } from 'max-private-npm-package/webhook';
 import cooldownSub, { CooldownManager, RateLimiter } from 'max-private-npm-package/cooldown';
 import envSub, { validateEnv, parseEnv } from 'max-private-npm-package/env';
@@ -54,6 +58,7 @@ const checks = [
   pkg.startAll, startAll, logger.info, discordError.init, terminal.initTerminal,
   runtimeChecks.runRuntimeChecks, discordUtils.parseSnowflake,
   discordComponents.v2Message, discordInteractions.confirm, discordBot.createBot,
+  discordAuth.createDiscordAuth, dashboard.createDashboardServer,
   webhook.EmbedBuilder, cooldown.CooldownManager, env.validateEnv, cache.Cache,
   store.JsonStore, asyncUtils.retry, scheduler.parseCron, health.createHealthServer,
   lifecycle.createLifecycle, cryptoUtils.encrypt, validator.v.string, events.createEventBus,
@@ -66,6 +71,8 @@ const checks = [
   discordComponentsSub.v2Message, v2Message, container, ComponentRouter,
   discordInteractionsSub.confirm, smartReply, confirm, paginateItems, promptModal,
   discordBotSub.createBot, defineCommand, defineEvent, deployCommands, createBot,
+  discordAuthSub.createDiscordAuth, createDiscordAuth, generatePkcePair,
+  dashboardSub.createDashboardServer, createDashboardServer, startBotWithDashboard, detectHostingEnv,
   webhookSub.EmbedBuilder, EmbedBuilder, createWebhookClient,
   cooldownSub.CooldownManager, CooldownManager, RateLimiter,
   envSub.validateEnv, validateEnv, parseEnv,
@@ -87,4 +94,4 @@ for (const fn of checks) {
   assert.strictEqual(typeof fn, 'function');
 }
 
-console.log('ESM root + all 23 subpath default & named exports verified.');
+console.log('ESM root + all 25 subpath default & named exports verified.');

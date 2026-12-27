@@ -12,6 +12,8 @@ const SUBPATHS = [
   ['discord-components', 'v2Message'],
   ['discord-interactions', 'paginateItems'],
   ['discord-bot', 'createBot'],
+  ['discord-auth', 'createDiscordAuth'],
+  ['dashboard', 'createDashboardServer'],
   ['webhook', 'createWebhookClient'],
   ['cooldown', 'createCooldownManager'],
   ['env', 'validateEnv'],
@@ -33,6 +35,8 @@ assert.strictEqual(typeof pkg.startAll, 'function');
 assert.strictEqual(typeof pkg.discordComponents.container, 'function');
 assert.strictEqual(typeof pkg.discordInteractions.confirm, 'function');
 assert.strictEqual(typeof pkg.discordBot.defineCommand, 'function');
+assert.strictEqual(typeof pkg.discordAuth.createDiscordAuth, 'function');
+assert.strictEqual(typeof pkg.dashboard.startBotWithDashboard, 'function');
 
 for (const [subpath, member] of SUBPATHS) {
   const mod = require(`max-private-npm-package/${subpath}`);

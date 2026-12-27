@@ -6,6 +6,8 @@ import discordUtils from './discord-utils';
 import discordComponents from './discord-components';
 import discordInteractions from './discord-interactions';
 import discordBot from './discord-bot';
+import discordAuth from './discord-auth';
+import dashboard from './dashboard';
 import webhook from './webhook';
 import cooldown from './cooldown';
 import env from './env';
@@ -31,6 +33,8 @@ export {
   discordComponents,
   discordInteractions,
   discordBot,
+  discordAuth,
+  dashboard,
   webhook,
   cooldown,
   env,
@@ -74,6 +78,8 @@ declare const api: {
   discordComponents: typeof discordComponents;
   discordInteractions: typeof discordInteractions;
   discordBot: typeof discordBot;
+  discordAuth: typeof discordAuth;
+  dashboard: typeof dashboard;
   webhook: typeof webhook;
   cooldown: typeof cooldown;
   env: typeof env;

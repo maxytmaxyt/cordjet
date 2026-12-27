@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0] - 2026-12-27
+
+### All-in-One Pterodactyl + Vite 8 Web Dashboard & Discord OAuth2 Auth
+- **`discord-auth`**: Zero-dependency Discord OAuth2 Authorization Code + **PKCE (S256)** + CSRF `state` verification + **AES-256-GCM encrypted HttpOnly session cookies** (no Redis/DB needed) + automatic Discord token refresh + rate-limit-safe cached `/users/@me/guilds` + `filterManageableGuilds()` (cross-referenced with `bot.guilds.cache` & instant invite links) + `canManageGuild()` IDOR guard.
+- **`dashboard`**: All-in-One single-process, single-port server built specifically for **Pterodactyl Panel (`SERVER_PORT`)** and Docker — runs your Discord Bot + built **Vite 8 (`dist/`)** SPA (with Gzip, immutable `/assets/*` cache & SPA fallback) + REST API + Discord OAuth2 + **Live SSE (`/api/events`)** + **Guild Settings API + Audit Log** + `/health` & `/metrics` on ONE single port with zero Express/Socket.io dependencies. Includes `detectHostingEnv()`, `generateViteConfig()`, and `startBotWithDashboard()`.
+- **`max-tools init-dashboard [dir]`**: Scaffolds a complete, upload-ready Pterodactyl All-in-One Discord Bot (`discord.js@^14.29.0`) + **Vite 8 (`vite@^8.4.6`)** Web Dashboard + Discord OAuth2 project with `PTERODACTYL.md` guide and zero-dependency dual dev runner.
+
 ## [2.1.0] - 2026-12-27
 
 ### Rapid Discord Bot Development Layer (80–90% Less Boilerplate!)

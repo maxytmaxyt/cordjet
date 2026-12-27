@@ -27,6 +27,8 @@ const MODULES = [
   'discord-components',
   'discord-interactions',
   'discord-bot',
+  'discord-auth',
+  'dashboard',
   'webhook',
   'cooldown',
   'env',

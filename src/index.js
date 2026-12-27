@@ -8,6 +8,8 @@ const discordUtils = require('./discord-utils.js');
 const discordComponents = require('./discord-components.js');
 const discordInteractions = require('./discord-interactions.js');
 const discordBot = require('./discord-bot.js');
+const discordAuth = require('./discord-auth.js');
+const dashboard = require('./dashboard.js');
 const webhook = require('./webhook.js');
 const cooldown = require('./cooldown.js');
 const env = require('./env.js');
@@ -55,7 +57,7 @@ function startAll(options = {}) {
     }, { priority: -10 });
   }
 
-  logger.success('All systems (Error-Translator, Terminal, Logger, Rapid Discord Bot Toolkit) active.', 'INIT');
+  logger.success('All systems (Error-Translator, Terminal, Logger, Bot & Dashboard Toolkit) active.', 'INIT');
 
   return {
     report,
@@ -79,6 +81,8 @@ module.exports = {
   discordComponents,
   discordInteractions,
   discordBot,
+  discordAuth,
+  dashboard,
   webhook,
   cooldown,
   env,
