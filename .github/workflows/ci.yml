@@ -32,10 +32,10 @@ jobs:
 
       - name: Verify CLI binary
         run: |
-          node bin/max-tools.js --version
-          node bin/max-tools.js discord-error 50013 --lang de
-          node bin/max-tools.js snowflake 175928847299117063
-          node bin/max-tools.js check --json > /dev/null
+          node bin/cordjet.js --version
+          node bin/cordjet.js discord-error 50013 --lang de
+          node bin/cordjet.js snowflake 175928847299117063
+          node bin/cordjet.js check --json > /dev/null
 
       - name: Dry-run npm pack
         run: npm run pack:dry-run

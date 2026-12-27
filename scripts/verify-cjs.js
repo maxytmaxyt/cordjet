@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('assert');
-const pkg = require('max-private-npm-package');
+const pkg = require('cordjet');
 
 const SUBPATHS = [
   ['logger', 'info'],
@@ -39,7 +39,7 @@ assert.strictEqual(typeof pkg.discordAuth.createDiscordAuth, 'function');
 assert.strictEqual(typeof pkg.dashboard.startBotWithDashboard, 'function');
 
 for (const [subpath, member] of SUBPATHS) {
-  const mod = require(`max-private-npm-package/${subpath}`);
+  const mod = require(`cordjet/${subpath}`);
   assert.ok(mod && mod[member] !== undefined, `Subpath "${subpath}" missing export "${member}"`);
 }
 

@@ -1,6 +1,6 @@
 'use strict';
 
-const tools = require('max-private-npm-package');
+const tools = require('cordjet');
 
 tools.runtimeChecks.runRuntimeChecks({
   api: tools

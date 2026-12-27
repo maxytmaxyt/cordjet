@@ -1,7 +1,7 @@
-# max-private-npm-package
+# cordjet
 
-> **All-in-One Zero-Dependency Rapid Discord Bot, Vite 8 Web Dashboard & Pterodactyl Toolkit (v2.2.0)**
-> 25 Module + `max-tools` CLI · Discord.js v14.29+ & Components V2 · Vite 8 + Pterodactyl Single-Port Ready · Discord OAuth2 + PKCE S256 · Node 22/24/26 LTS · 0 Runtime-Dependencies
+> **All-in-One Zero-Dependency Rapid Discord Bot, Vite 8 Web Dashboard & Pterodactyl Toolkit (v3.0.0)**
+> 25 Module + `cordjet` CLI · Discord.js v14.29+ & Components V2 · Vite 8 + Pterodactyl Single-Port Ready · Discord OAuth2 + PKCE S256 · Node 22/24/26 LTS · 0 Runtime-Dependencies
 
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.0.0%20LTS-brightgreen.svg)](https://nodejs.org)
 [![Discord.js](https://img.shields.io/badge/discord.js-14.29%2B%20%26%20Components%20V2-5865F2.svg)](https://discord.js.org)
@@ -17,7 +17,7 @@ Auf einem **Pterodactyl-Server** hast du genau **1 Container, 1 Startup-Command 
 
 - **Ein Befehl erstellt dein fertiges Bot + Vite-8-Dashboard-Projekt:**
 ```bash
-npx max-tools init-dashboard mein-bot-dashboard
+npx cordjet init-dashboard mein-bot-dashboard
 cd mein-bot-dashboard && cp .env.example .env
 npm install
 npm run dev                     # Lokal: Bot + API + Vite 8 HMR gleichzeitig!
@@ -28,7 +28,7 @@ npm run build && npm start      # Pterodactyl: baut Vite -> dist/ & startet alle
 ```js
 const path = require('path');
 const { Client, GatewayIntentBits } = require('discord.js');
-const { store, discordBot, discordAuth, dashboard } = require('max-private-npm-package');
+const { store, discordBot, discordAuth, dashboard } = require('cordjet');
 
 const db = store.createStore('./data/bot.json');
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
@@ -68,7 +68,7 @@ dashboard.startBotWithDashboard({ bot, dashboard: web, token: process.env.DISCOR
 ## Discord-Bots 10x schneller bauen (80–90 % weniger Code!)
 
 ```bash
-npx max-tools init-bot mein-bot
+npx cordjet init-bot mein-bot
 ```
 
 | Aufgabe | Standard `discord.js` + Express | Mit diesem Toolkit |
@@ -87,9 +87,9 @@ npx max-tools init-bot mein-bot
 ## Installation
 
 ```bash
-npm install max-private-npm-package
+npm install cordjet
 # oder direkt von GitHub:
-npm install github:maxytmaxyt/max-private-npm-package
+npm install github:maxytmaxyt/cordjet
 ```
 
 ---
@@ -135,19 +135,19 @@ npm install github:maxytmaxyt/max-private-npm-package
 
 ---
 
-## CLI: `max-tools`
+## CLI: `cordjet`
 
 ```bash
-npx max-tools init-dashboard mein-panel  # All-in-One Pterodactyl Bot + Vite 8 Dashboard + OAuth2
-npx max-tools init-bot mein-bot          # Fertiges 2026 Discord-Bot-Projekt (Components V2)
-npx max-tools check --strict             # Runtime-Diagnose
-npx max-tools discord-error 50013 -l de  # Discord API & Gateway Fehler erklären
-npx max-tools snowflake 175928847299117063
-npx max-tools permissions 2147485696
-npx max-tools cron "0 9 * * MON-FRI" --count 5
-npx max-tools sysinfo
-npx max-tools token --bytes 32           # Sicheres SESSION_SECRET generieren
-npx max-tools terminal
+npx cordjet init-dashboard mein-panel  # All-in-One Pterodactyl Bot + Vite 8 Dashboard + OAuth2
+npx cordjet init-bot mein-bot          # Fertiges 2026 Discord-Bot-Projekt (Components V2)
+npx cordjet check --strict             # Runtime-Diagnose
+npx cordjet discord-error 50013 -l de  # Discord API & Gateway Fehler erklären
+npx cordjet snowflake 175928847299117063
+npx cordjet permissions 2147485696
+npx cordjet cron "0 9 * * MON-FRI" --count 5
+npx cordjet sysinfo
+npx cordjet token --bytes 32           # Sicheres SESSION_SECRET generieren
+npx cordjet terminal
 ```
 
 ## Entwicklung & Tests

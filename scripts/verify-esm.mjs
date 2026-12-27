@@ -26,33 +26,33 @@ import pkg, {
   http,
   cli,
   startAll
-} from 'max-private-npm-package';
+} from 'cordjet';
 
-import loggerSub, { info, createLogger } from 'max-private-npm-package/logger';
-import discordErrorSub, { logFriendlyError, explainError } from 'max-private-npm-package/discord-errors';
-import terminalSub, { initTerminal } from 'max-private-npm-package/terminal';
-import runtimeChecksSub, { runRuntimeChecks, runRuntimeChecksAsync } from 'max-private-npm-package/runtime-checks';
-import discordUtilsSub, { parseSnowflake, splitMessage } from 'max-private-npm-package/discord-utils';
-import discordComponentsSub, { v2Message, container, ComponentRouter } from 'max-private-npm-package/discord-components';
-import discordInteractionsSub, { smartReply, confirm, paginateItems, promptModal } from 'max-private-npm-package/discord-interactions';
-import discordBotSub, { defineCommand, defineEvent, deployCommands, createBot } from 'max-private-npm-package/discord-bot';
-import discordAuthSub, { createDiscordAuth, generatePkcePair } from 'max-private-npm-package/discord-auth';
-import dashboardSub, { createDashboardServer, startBotWithDashboard, detectHostingEnv } from 'max-private-npm-package/dashboard';
-import webhookSub, { EmbedBuilder, createWebhookClient } from 'max-private-npm-package/webhook';
-import cooldownSub, { CooldownManager, RateLimiter } from 'max-private-npm-package/cooldown';
-import envSub, { validateEnv, parseEnv } from 'max-private-npm-package/env';
-import cacheSub, { Cache, memoize } from 'max-private-npm-package/cache';
-import storeSub, { JsonStore, createStore } from 'max-private-npm-package/store';
-import asyncUtilsSub, { retry, CircuitBreaker } from 'max-private-npm-package/async-utils';
-import schedulerSub, { parseCron, createScheduler } from 'max-private-npm-package/scheduler';
-import healthSub, { createHealthServer, MetricsRegistry } from 'max-private-npm-package/health';
-import lifecycleSub, { createLifecycle, watchMemory } from 'max-private-npm-package/lifecycle';
-import cryptoUtilsSub, { encrypt, decrypt, signToken } from 'max-private-npm-package/crypto-utils';
-import validatorSub, { v, ValidationError } from 'max-private-npm-package/validator';
-import eventsSub, { EventBus, createEventBus } from 'max-private-npm-package/events';
-import timeSub, { parseDuration, formatDuration } from 'max-private-npm-package/time';
-import httpSub, { createHttpClient, HttpError } from 'max-private-npm-package/http';
-import cliSub, { parseArgv, formatTable, ansi } from 'max-private-npm-package/cli';
+import loggerSub, { info, createLogger } from 'cordjet/logger';
+import discordErrorSub, { logFriendlyError, explainError } from 'cordjet/discord-errors';
+import terminalSub, { initTerminal } from 'cordjet/terminal';
+import runtimeChecksSub, { runRuntimeChecks, runRuntimeChecksAsync } from 'cordjet/runtime-checks';
+import discordUtilsSub, { parseSnowflake, splitMessage } from 'cordjet/discord-utils';
+import discordComponentsSub, { v2Message, container, ComponentRouter } from 'cordjet/discord-components';
+import discordInteractionsSub, { smartReply, confirm, paginateItems, promptModal } from 'cordjet/discord-interactions';
+import discordBotSub, { defineCommand, defineEvent, deployCommands, createBot } from 'cordjet/discord-bot';
+import discordAuthSub, { createDiscordAuth, generatePkcePair } from 'cordjet/discord-auth';
+import dashboardSub, { createDashboardServer, startBotWithDashboard, detectHostingEnv } from 'cordjet/dashboard';
+import webhookSub, { EmbedBuilder, createWebhookClient } from 'cordjet/webhook';
+import cooldownSub, { CooldownManager, RateLimiter } from 'cordjet/cooldown';
+import envSub, { validateEnv, parseEnv } from 'cordjet/env';
+import cacheSub, { Cache, memoize } from 'cordjet/cache';
+import storeSub, { JsonStore, createStore } from 'cordjet/store';
+import asyncUtilsSub, { retry, CircuitBreaker } from 'cordjet/async-utils';
+import schedulerSub, { parseCron, createScheduler } from 'cordjet/scheduler';
+import healthSub, { createHealthServer, MetricsRegistry } from 'cordjet/health';
+import lifecycleSub, { createLifecycle, watchMemory } from 'cordjet/lifecycle';
+import cryptoUtilsSub, { encrypt, decrypt, signToken } from 'cordjet/crypto-utils';
+import validatorSub, { v, ValidationError } from 'cordjet/validator';
+import eventsSub, { EventBus, createEventBus } from 'cordjet/events';
+import timeSub, { parseDuration, formatDuration } from 'cordjet/time';
+import httpSub, { createHttpClient, HttpError } from 'cordjet/http';
+import cliSub, { parseArgv, formatTable, ansi } from 'cordjet/cli';
 
 const checks = [
   pkg.startAll, startAll, logger.info, discordError.init, terminal.initTerminal,

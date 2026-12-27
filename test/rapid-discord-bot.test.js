@@ -301,10 +301,10 @@ describe('discord-bot module (Declarative Commands, REST Deployer, createBot, in
     bot.stop();
   });
 
-  it('scaffolds a complete 2026 Discord Bot via `max-tools init-bot`', () => {
+  it('scaffolds a complete 2026 Discord Bot via `cordjet init-bot`', () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'max-init-bot-'));
     const target = path.join(tmpDir, 'super-bot');
-    const binPath = path.resolve(__dirname, '..', 'bin', 'max-tools.js');
+    const binPath = path.resolve(__dirname, '..', 'bin', 'cordjet.js');
 
     const out = JSON.parse(execFileSync(process.execPath, [binPath, 'init-bot', target, '--json'], { encoding: 'utf8' }));
     assert.equal(out.botName, 'super-bot');

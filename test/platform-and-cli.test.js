@@ -220,7 +220,7 @@ describe('http module', () => {
   });
 });
 
-describe('cli module & max-tools binary', () => {
+describe('cli module & cordjet binary', () => {
   it('parses argv, tokenizes quotes, and renders tables, boxes, and trees', () => {
     const parsed = cli.parseArgv(['deploy', '--port', '8080', '--no-color', '-vf', '--tag=v2', '--', 'extra'], {
       aliases: { v: 'verbose', f: 'force' },
@@ -245,11 +245,11 @@ describe('cli module & max-tools binary', () => {
     assert.ok(tree.includes('ping: ok'));
   });
 
-  it('executes max-tools CLI commands end-to-end', () => {
-    const binPath = path.resolve(__dirname, '..', 'bin', 'max-tools.js');
+  it('executes cordjet CLI commands end-to-end', () => {
+    const binPath = path.resolve(__dirname, '..', 'bin', 'cordjet.js');
     const runCli = (args) => execFileSync(process.execPath, [binPath, ...args], { encoding: 'utf8' });
 
-    assert.equal(runCli(['--version']).trim(), '2.2.0');
+    assert.equal(runCli(['--version']).trim(), '3.0.0');
 
     const errJson = JSON.parse(runCli(['discord-error', '50013', '--lang', 'de', '--json']));
     assert.equal(errJson.code, 50013);

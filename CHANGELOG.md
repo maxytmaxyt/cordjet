@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.0.0] - 2026-12-27
+
+### Rebranded to `cordjet`
+- Renamed npm package, GitHub repository, and CLI binary from `max-private-npm-package` / `max-tools` to **`cordjet`** (`https://github.com/maxytmaxyt/cordjet`, `npx cordjet`).
+- Updated all subpath exports (`cordjet/discord-bot`, `cordjet/dashboard`, `cordjet/discord-auth`, `cordjet/discord-components`, etc.), tests, CI, and documentation.
+
 ## [2.2.0] - 2026-12-27
 
 ### All-in-One Pterodactyl + Vite 8 Web Dashboard & Discord OAuth2 Auth

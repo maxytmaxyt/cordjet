@@ -247,10 +247,10 @@ describe('dashboard module (Pterodactyl Single-Port, Vite SPA, OAuth2 Flow, Guil
     }
   });
 
-  it('scaffolds an All-in-One Pterodactyl Bot + Vite 8 Dashboard via `max-tools init-dashboard`', () => {
+  it('scaffolds an All-in-One Pterodactyl Bot + Vite 8 Dashboard via `cordjet init-dashboard`', () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'max-init-dash-'));
     const target = path.join(tmpDir, 'ptero-bot');
-    const binPath = path.resolve(__dirname, '..', 'bin', 'max-tools.js');
+    const binPath = path.resolve(__dirname, '..', 'bin', 'cordjet.js');
 
     const out = JSON.parse(execFileSync(process.execPath, [binPath, 'init-dashboard', target, '--json'], { encoding: 'utf8' }));
     assert.equal(out.appName, 'ptero-bot');

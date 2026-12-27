@@ -1,20 +1,20 @@
 {
-  "name": "max-private-npm-package",
-  "version": "2.2.0",
-  "description": "All-in-one zero-dependency Node.js, Rapid Discord Bot & Pterodactyl Vite Web Dashboard Toolkit: 25 modules (Discord OAuth2 + PKCE Auth, All-in-One Single-Port Vite + Bot Dashboard Server with Live SSE & Audit Log, Declarative Slash Commands, Components V2, 1-Line Pagination/Confirm/Modals, Error Interpreter, Logger, Terminal, Runtime Checks, CLI).",
+  "name": "cordjet",
+  "version": "3.0.0",
+  "description": "All-in-one zero-dependency Rapid Discord Bot, Vite 8 Web Dashboard & Pterodactyl Single-Port Toolkit: 25 modules (Discord OAuth2 + PKCE Auth, Vite SPA + Bot Dashboard Server with Live SSE & Audit Log, Declarative Slash Commands, Components V2, 1-Line Pagination/Confirm/Modals, Error Interpreter, Logger, Terminal, Runtime Checks, CLI).",
   "main": "./src/index.js",
   "module": "./esm/index.mjs",
   "types": "./types/index.d.ts",
   "bin": {
-    "max-tools": "./bin/max-tools.js"
+    "cordjet": "./bin/cordjet.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maxytmaxyt/max-private-npm-package.git"
+    "url": "git+https://github.com/maxytmaxyt/cordjet.git"
   },
-  "homepage": "https://github.com/maxytmaxyt/max-private-npm-package#readme",
+  "homepage": "https://github.com/maxytmaxyt/cordjet#readme",
   "bugs": {
-    "url": "https://github.com/maxytmaxyt/max-private-npm-package/issues"
+    "url": "https://github.com/maxytmaxyt/cordjet/issues"
   },
   "exports": {
     ".": {

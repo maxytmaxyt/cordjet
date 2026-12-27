@@ -38,7 +38,7 @@ function sanitizeRepoName(value) {
     .trim()
     .replace(/[^A-Za-z0-9._-]+/g, '-')
     .replace(/^[.-]+|[.-]+$/g, '')
-    .slice(0, 100) || 'max-private-npm-package';
+    .slice(0, 100) || 'cordjet';
 }
 
 function defaultRepoName() {
@@ -56,7 +56,7 @@ async function github(method, endpoint, body) {
       Authorization: `Bearer ${token}`,
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'max-private-npm-package-sync'
+      'User-Agent': 'cordjet-sync'
     },
     body: body ? JSON.stringify(body) : undefined
   });

@@ -10,7 +10,7 @@ const { parseArgv, formatTable, formatBox, formatKeyValue, ansi } = tools.cli;
 
 function printHelp() {
   console.log(formatBox([
-    `${ansi.bold(`max-tools v${pkg.version}`)} — Rapid Discord Bot & Node.js CLI Toolkit`,
+    `${ansi.bold(`cordjet v${pkg.version}`)} — Rapid Discord Bot & Node.js CLI Toolkit`,
     '',
     'Commands:',
     '  init-bot [dir] [--lang de|en]           Scaffold a modern 2026 Discord Bot (discord.js 14.29+)',
@@ -26,7 +26,7 @@ function printHelp() {
     '  token [--bytes 32] [--uuid]             Generate a secure random token or UUID',
     '  hash <text> [--alg sha256]              Compute cryptographic hash',
     '  terminal                                Launch the interactive dev terminal'
-  ], { title: 'MAX-TOOLS CLI', borderColor: 'cyan' }));
+  ], { title: 'CORDJET CLI', borderColor: 'cyan' }));
 }
 
 function scaffoldBot(targetDir, locale = 'de') {
@@ -254,7 +254,7 @@ function scaffoldDashboard(targetDir, locale = 'de') {
     'DISCORD_CLIENT_SECRET=your_oauth2_client_secret',
     '# OAuth2 Callback URL (add this EXACT URL under OAuth2 -> Redirects in Discord Developer Portal!)',
     'DISCORD_REDIRECT_URI=http://localhost:3000/auth/callback',
-    '# Strong random secret for AES-256-GCM encrypted session cookies (generate with: npx max-tools token)',
+    '# Strong random secret for AES-256-GCM encrypted session cookies (generate with: npx cordjet token)',
     'SESSION_SECRET=change_me_to_a_long_random_secret_string',
     '# Optional: Dev guild for instant slash command sync',
     'DEV_GUILD_ID=',
@@ -629,7 +629,7 @@ npm install && npm run build && npm start
 - \`DISCORD_CLIENT_ID\`: Deine Discord Application Client ID
 - \`DISCORD_CLIENT_SECRET\`: Dein OAuth2 Client Secret
 - \`DISCORD_REDIRECT_URI\`: \`http://<DEINE-SERVER-IP>:<DEIN-PTERODACTYL-PORT>/auth/callback\` (oder deine Domain mit \`https://\`)
-- \`SESSION_SECRET\`: Langes Zufalls-Secret (\`npx max-tools token\`)
+- \`SESSION_SECRET\`: Langes Zufalls-Secret (\`npx cordjet token\`)
 
 > **Wichtig:** Trage exakt deine \`DISCORD_REDIRECT_URI\` im Discord Developer Portal unter **OAuth2 → Redirects** ein!
 > \`SERVER_PORT\` wird von Pterodactyl automatisch gesetzt — der Server bindet automatisch auf \`0.0.0.0:$SERVER_PORT\`.
@@ -745,7 +745,7 @@ function main() {
     case 'error': {
       const sub = positionals[1];
       if (!sub) {
-        console.error('Usage: max-tools discord-error <code> | search <query>');
+        console.error('Usage: cordjet discord-error <code> | search <query>');
         process.exitCode = 1;
         return;
       }
@@ -781,7 +781,7 @@ function main() {
     case 'snowflake': {
       const id = positionals[1];
       if (!id) {
-        console.error('Usage: max-tools snowflake <id>');
+        console.error('Usage: cordjet snowflake <id>');
         process.exitCode = 1;
         return;
       }
@@ -806,7 +806,7 @@ function main() {
     case 'perms': {
       const bits = positionals[1];
       if (!bits) {
-        console.error('Usage: max-tools permissions <bitfield>');
+        console.error('Usage: cordjet permissions <bitfield>');
         process.exitCode = 1;
         return;
       }
@@ -862,7 +862,7 @@ function main() {
     case 'cron': {
       const expr = positionals[1];
       if (!expr) {
-        console.error('Usage: max-tools cron "<min hour dom month dow>" [--count 5]');
+        console.error('Usage: cordjet cron "<min hour dom month dow>" [--count 5]');
         process.exitCode = 1;
         return;
       }
@@ -894,7 +894,7 @@ function main() {
     case 'hash': {
       const text = positionals.slice(1).join(' ');
       if (!text) {
-        console.error('Usage: max-tools hash <text> [--alg sha256]');
+        console.error('Usage: cordjet hash <text> [--alg sha256]');
         process.exitCode = 1;
         return;
       }
@@ -908,7 +908,7 @@ function main() {
     }
 
     default:
-      console.error(`Unknown command: "${command}". Run "max-tools --help" for usage.`);
+      console.error(`Unknown command: "${command}". Run "cordjet --help" for usage.`);
       process.exitCode = 1;
   }
 }

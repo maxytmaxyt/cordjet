@@ -272,7 +272,7 @@ async function deployCommands(options = {}) {
     baseUrl: options.apiBaseUrl || 'https://discord.com/api/v10',
     headers: {
       Authorization: `Bot ${token}`,
-      'User-Agent': 'max-private-npm-package/2.0.0'
+      'User-Agent': 'cordjet/3.0.0'
     },
     retries: options.retries ?? 3,
     fetch: options.fetch
