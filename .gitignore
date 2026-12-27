@@ -1,2 +1,10 @@
-node_modules
+node_modules/
 .env
+.env.*
+!.env.example
+logs/
+*.log
+*.tgz
+coverage/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Node.js ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run full verification & unit test suite
+        run: npm test
+
+      - name: Verify CLI binary
+        run: |
+          node bin/max-tools.js --version
+          node bin/max-tools.js discord-error 50013 --lang de
+          node bin/max-tools.js snowflake 175928847299117063
+          node bin/max-tools.js check --json > /dev/null
+
+      - name: Dry-run npm pack
+        run: npm run pack:dry-run

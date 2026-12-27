@@ -1,9 +1,7 @@
-const { logger, discordError, terminal, runtimeChecks } = require('max-private-npm-package');
+'use strict';
 
-runtimeChecks.runRuntimeChecks({
-  api: {
-    logger,
-    discordError,
-    terminal
-  }
+const tools = require('max-private-npm-package');
+
+tools.runtimeChecks.runRuntimeChecks({
+  api: tools
 });

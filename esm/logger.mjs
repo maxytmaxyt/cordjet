@@ -1,0 +1,31 @@
+import mod from '../src/logger.js';
+
+export const LOG_LEVELS = mod.LOG_LEVELS;
+export const getTimestamp = mod.getTimestamp;
+export const trace = mod.trace;
+export const debug = mod.debug;
+export const info = mod.info;
+export const success = mod.success;
+export const warn = mod.warn;
+export const error = mod.error;
+export const fatal = mod.fatal;
+export const divider = mod.divider;
+export const box = mod.box;
+export const table = mod.table;
+export const banner = mod.banner;
+export const time = mod.time;
+export const timeEnd = mod.timeEnd;
+export const measure = mod.measure;
+export const spinner = mod.spinner;
+export const progressBar = mod.progressBar;
+export const setLevel = mod.setLevel;
+export const getLevel = mod.getLevel;
+export const setFormat = mod.setFormat;
+export const addTransport = mod.addTransport;
+export const child = mod.child;
+export const getHistory = mod.getHistory;
+export const clearHistory = mod.clearHistory;
+export const createLogger = mod.createLogger;
+export const createFileTransport = mod.createFileTransport;
+
+export default mod;

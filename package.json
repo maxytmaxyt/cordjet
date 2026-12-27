@@ -1,88 +1,194 @@
 {
   "name": "max-private-npm-package",
-  "version": "1.2.0",
-  "description": "A powerful utility to translate cryptic Discord API error codes into human-readable messages with an integrated terminal, logger, and professional runtime checks.",
-  "main": "./index.js",
-  "module": "./index.mjs",
-  "types": "./index.d.ts",
+  "version": "2.0.0",
+  "description": "All-in-one zero-dependency Node.js & Discord developer toolkit: 20 modules (Discord error interpreter, structured logger, interactive terminal, runtime checks, webhooks, snowflakes, permissions, .env validator, LRU cache, atomic JSON store, retry/circuit-breaker, cron scheduler, health server, crypto, schema validator, event bus, HTTP client, CLI).",
+  "main": "./src/index.js",
+  "module": "./esm/index.mjs",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "max-tools": "./bin/max-tools.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxytmaxyt/max-private-npm-package.git"
+  },
+  "homepage": "https://github.com/maxytmaxyt/max-private-npm-package#readme",
+  "bugs": {
+    "url": "https://github.com/maxytmaxyt/max-private-npm-package/issues"
+  },
   "exports": {
     ".": {
-      "types": "./index.d.ts",
-      "import": "./index.mjs",
-      "require": "./index.js",
-      "default": "./index.mjs"
+      "types": "./types/index.d.ts",
+      "import": "./esm/index.mjs",
+      "require": "./src/index.js",
+      "default": "./esm/index.mjs"
     },
     "./logger": {
-      "types": "./logger.d.ts",
-      "import": "./logger.mjs",
-      "require": "./logger.js",
-      "default": "./logger.mjs"
+      "types": "./types/logger.d.ts",
+      "import": "./esm/logger.mjs",
+      "require": "./src/logger.js",
+      "default": "./esm/logger.mjs"
     },
     "./discord-errors": {
-      "types": "./discord-errors.d.ts",
-      "import": "./discord-errors.mjs",
-      "require": "./discord-errors.js",
-      "default": "./discord-errors.mjs"
+      "types": "./types/discord-errors.d.ts",
+      "import": "./esm/discord-errors.mjs",
+      "require": "./src/discord-errors.js",
+      "default": "./esm/discord-errors.mjs"
     },
     "./terminal": {
-      "types": "./terminal.d.ts",
-      "import": "./terminal.mjs",
-      "require": "./terminal.js",
-      "default": "./terminal.mjs"
+      "types": "./types/terminal.d.ts",
+      "import": "./esm/terminal.mjs",
+      "require": "./src/terminal.js",
+      "default": "./esm/terminal.mjs"
     },
     "./runtime-checks": {
-      "types": "./runtime-checks.d.ts",
-      "import": "./runtime-checks.mjs",
-      "require": "./runtime-checks.js",
-      "default": "./runtime-checks.mjs"
+      "types": "./types/runtime-checks.d.ts",
+      "import": "./esm/runtime-checks.mjs",
+      "require": "./src/runtime-checks.js",
+      "default": "./esm/runtime-checks.mjs"
+    },
+    "./discord-utils": {
+      "types": "./types/discord-utils.d.ts",
+      "import": "./esm/discord-utils.mjs",
+      "require": "./src/discord-utils.js",
+      "default": "./esm/discord-utils.mjs"
+    },
+    "./webhook": {
+      "types": "./types/webhook.d.ts",
+      "import": "./esm/webhook.mjs",
+      "require": "./src/webhook.js",
+      "default": "./esm/webhook.mjs"
+    },
+    "./cooldown": {
+      "types": "./types/cooldown.d.ts",
+      "import": "./esm/cooldown.mjs",
+      "require": "./src/cooldown.js",
+      "default": "./esm/cooldown.mjs"
+    },
+    "./env": {
+      "types": "./types/env.d.ts",
+      "import": "./esm/env.mjs",
+      "require": "./src/env.js",
+      "default": "./esm/env.mjs"
+    },
+    "./cache": {
+      "types": "./types/cache.d.ts",
+      "import": "./esm/cache.mjs",
+      "require": "./src/cache.js",
+      "default": "./esm/cache.mjs"
+    },
+    "./store": {
+      "types": "./types/store.d.ts",
+      "import": "./esm/store.mjs",
+      "require": "./src/store.js",
+      "default": "./esm/store.mjs"
+    },
+    "./async-utils": {
+      "types": "./types/async-utils.d.ts",
+      "import": "./esm/async-utils.mjs",
+      "require": "./src/async-utils.js",
+      "default": "./esm/async-utils.mjs"
+    },
+    "./scheduler": {
+      "types": "./types/scheduler.d.ts",
+      "import": "./esm/scheduler.mjs",
+      "require": "./src/scheduler.js",
+      "default": "./esm/scheduler.mjs"
+    },
+    "./health": {
+      "types": "./types/health.d.ts",
+      "import": "./esm/health.mjs",
+      "require": "./src/health.js",
+      "default": "./esm/health.mjs"
+    },
+    "./lifecycle": {
+      "types": "./types/lifecycle.d.ts",
+      "import": "./esm/lifecycle.mjs",
+      "require": "./src/lifecycle.js",
+      "default": "./esm/lifecycle.mjs"
+    },
+    "./crypto-utils": {
+      "types": "./types/crypto-utils.d.ts",
+      "import": "./esm/crypto-utils.mjs",
+      "require": "./src/crypto-utils.js",
+      "default": "./esm/crypto-utils.mjs"
+    },
+    "./validator": {
+      "types": "./types/validator.d.ts",
+      "import": "./esm/validator.mjs",
+      "require": "./src/validator.js",
+      "default": "./esm/validator.mjs"
+    },
+    "./events": {
+      "types": "./types/events.d.ts",
+      "import": "./esm/events.mjs",
+      "require": "./src/events.js",
+      "default": "./esm/events.mjs"
+    },
+    "./time": {
+      "types": "./types/time.d.ts",
+      "import": "./esm/time.mjs",
+      "require": "./src/time.js",
+      "default": "./esm/time.mjs"
+    },
+    "./http": {
+      "types": "./types/http.d.ts",
+      "import": "./esm/http.mjs",
+      "require": "./src/http.js",
+      "default": "./esm/http.mjs"
+    },
+    "./cli": {
+      "types": "./types/cli.d.ts",
+      "import": "./esm/cli.mjs",
+      "require": "./src/cli.js",
+      "default": "./esm/cli.mjs"
     },
     "./package.json": "./package.json"
   },
   "typesVersions": {
     "*": {
-      "logger": [
-        "./logger.d.ts"
-      ],
-      "discord-errors": [
-        "./discord-errors.d.ts"
-      ],
-      "terminal": [
-        "./terminal.d.ts"
-      ],
-      "runtime-checks": [
-        "./runtime-checks.d.ts"
-      ],
-      "*": [
-        "./index.d.ts"
-      ]
+      "logger": ["./types/logger.d.ts"],
+      "discord-errors": ["./types/discord-errors.d.ts"],
+      "terminal": ["./types/terminal.d.ts"],
+      "runtime-checks": ["./types/runtime-checks.d.ts"],
+      "discord-utils": ["./types/discord-utils.d.ts"],
+      "webhook": ["./types/webhook.d.ts"],
+      "cooldown": ["./types/cooldown.d.ts"],
+      "env": ["./types/env.d.ts"],
+      "cache": ["./types/cache.d.ts"],
+      "store": ["./types/store.d.ts"],
+      "async-utils": ["./types/async-utils.d.ts"],
+      "scheduler": ["./types/scheduler.d.ts"],
+      "health": ["./types/health.d.ts"],
+      "lifecycle": ["./types/lifecycle.d.ts"],
+      "crypto-utils": ["./types/crypto-utils.d.ts"],
+      "validator": ["./types/validator.d.ts"],
+      "events": ["./types/events.d.ts"],
+      "time": ["./types/time.d.ts"],
+      "http": ["./types/http.d.ts"],
+      "cli": ["./types/cli.d.ts"],
+      "*": ["./types/index.d.ts"]
     }
   },
   "files": [
-    "index.js",
-    "index.mjs",
-    "index.d.ts",
-    "logger.js",
-    "logger.mjs",
-    "logger.d.ts",
-    "discord-errors.js",
-    "discord-errors.mjs",
-    "discord-errors.d.ts",
-    "terminal.js",
-    "terminal.mjs",
-    "terminal.d.ts",
-    "runtime-checks.js",
-    "runtime-checks.mjs",
-    "runtime-checks.d.ts",
+    "src/",
+    "esm/",
+    "types/",
+    "bin/",
     "scripts/run-runtime-checks.js",
-    "README.MD",
+    "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
     "start": "npm run runtime:check",
-    "test": "npm run verify:cjs && npm run verify:esm && npm run runtime:check",
+    "build:esm": "node scripts/generate-esm.js",
+    "test": "npm run verify:cjs && npm run verify:esm && npm run verify:types && npm run test:unit && npm run runtime:check",
+    "test:unit": "node --test test/*.test.js",
     "verify:cjs": "node scripts/verify-cjs.js",
     "verify:esm": "node scripts/verify-esm.mjs",
+    "verify:types": "node scripts/verify-types.js",
     "runtime:check": "node scripts/run-runtime-checks.js",
     "pack:dry-run": "npm pack --dry-run"
   },
@@ -90,11 +196,30 @@
     "discord",
     "discord.js",
     "error-handler",
-    "terminal",
+    "discord-errors",
+    "webhook",
+    "snowflake",
     "logger",
-    "api-errors",
-    "translator",
+    "terminal",
     "runtime-checks",
+    "env",
+    "cache",
+    "lru",
+    "json-store",
+    "rate-limiter",
+    "cooldown",
+    "retry",
+    "circuit-breaker",
+    "cron",
+    "scheduler",
+    "health-check",
+    "metrics",
+    "validator",
+    "crypto",
+    "event-bus",
+    "http-client",
+    "cli",
+    "zero-dependency",
     "esm",
     "commonjs",
     "typescript"
@@ -102,6 +227,6 @@
   "author": "Max",
   "license": "MIT",
   "engines": {
-    "node": ">=14.17.0"
+    "node": ">=18.0.0"
   }
 }

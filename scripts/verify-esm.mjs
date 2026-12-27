@@ -1,23 +1,80 @@
 import assert from 'assert';
-import pkg, { logger, discordError, terminal, runtimeChecks, startAll } from 'max-private-npm-package';
-import loggerSub, { info } from 'max-private-npm-package/logger';
-import discordErrorSub, { logFriendlyError } from 'max-private-npm-package/discord-errors';
+import pkg, {
+  logger,
+  discordError,
+  terminal,
+  runtimeChecks,
+  discordUtils,
+  webhook,
+  cooldown,
+  env,
+  cache,
+  store,
+  asyncUtils,
+  scheduler,
+  health,
+  lifecycle,
+  cryptoUtils,
+  validator,
+  events,
+  time,
+  http,
+  cli,
+  startAll
+} from 'max-private-npm-package';
+
+import loggerSub, { info, createLogger } from 'max-private-npm-package/logger';
+import discordErrorSub, { logFriendlyError, explainError } from 'max-private-npm-package/discord-errors';
 import terminalSub, { initTerminal } from 'max-private-npm-package/terminal';
-import runtimeChecksSub, { runRuntimeChecks } from 'max-private-npm-package/runtime-checks';
+import runtimeChecksSub, { runRuntimeChecks, runRuntimeChecksAsync } from 'max-private-npm-package/runtime-checks';
+import discordUtilsSub, { parseSnowflake, splitMessage } from 'max-private-npm-package/discord-utils';
+import webhookSub, { EmbedBuilder, createWebhookClient } from 'max-private-npm-package/webhook';
+import cooldownSub, { CooldownManager, RateLimiter } from 'max-private-npm-package/cooldown';
+import envSub, { validateEnv, parseEnv } from 'max-private-npm-package/env';
+import cacheSub, { Cache, memoize } from 'max-private-npm-package/cache';
+import storeSub, { JsonStore, createStore } from 'max-private-npm-package/store';
+import asyncUtilsSub, { retry, CircuitBreaker } from 'max-private-npm-package/async-utils';
+import schedulerSub, { parseCron, createScheduler } from 'max-private-npm-package/scheduler';
+import healthSub, { createHealthServer, MetricsRegistry } from 'max-private-npm-package/health';
+import lifecycleSub, { createLifecycle, watchMemory } from 'max-private-npm-package/lifecycle';
+import cryptoUtilsSub, { encrypt, decrypt, signToken } from 'max-private-npm-package/crypto-utils';
+import validatorSub, { v, ValidationError } from 'max-private-npm-package/validator';
+import eventsSub, { EventBus, createEventBus } from 'max-private-npm-package/events';
+import timeSub, { parseDuration, formatDuration } from 'max-private-npm-package/time';
+import httpSub, { createHttpClient, HttpError } from 'max-private-npm-package/http';
+import cliSub, { parseArgv, formatTable, ansi } from 'max-private-npm-package/cli';
 
-assert.strictEqual(typeof pkg.startAll, 'function');
-assert.strictEqual(typeof startAll, 'function');
-assert.strictEqual(typeof logger.info, 'function');
-assert.strictEqual(typeof discordError.init, 'function');
-assert.strictEqual(typeof terminal.initTerminal, 'function');
-assert.strictEqual(typeof runtimeChecks.runRuntimeChecks, 'function');
-assert.strictEqual(typeof loggerSub.info, 'function');
-assert.strictEqual(typeof info, 'function');
-assert.strictEqual(typeof discordErrorSub.logFriendlyError, 'function');
-assert.strictEqual(typeof logFriendlyError, 'function');
-assert.strictEqual(typeof terminalSub.initTerminal, 'function');
-assert.strictEqual(typeof initTerminal, 'function');
-assert.strictEqual(typeof runtimeChecksSub.runRuntimeChecks, 'function');
-assert.strictEqual(typeof runRuntimeChecks, 'function');
+const checks = [
+  pkg.startAll, startAll, logger.info, discordError.init, terminal.initTerminal,
+  runtimeChecks.runRuntimeChecks, discordUtils.parseSnowflake, webhook.EmbedBuilder,
+  cooldown.CooldownManager, env.validateEnv, cache.Cache, store.JsonStore,
+  asyncUtils.retry, scheduler.parseCron, health.createHealthServer, lifecycle.createLifecycle,
+  cryptoUtils.encrypt, validator.v.string, events.createEventBus, time.parseDuration,
+  http.createHttpClient, cli.formatTable,
+  loggerSub.info, info, createLogger,
+  discordErrorSub.logFriendlyError, logFriendlyError, explainError,
+  terminalSub.initTerminal, initTerminal,
+  runtimeChecksSub.runRuntimeChecks, runRuntimeChecks, runRuntimeChecksAsync,
+  discordUtilsSub.parseSnowflake, parseSnowflake, splitMessage,
+  webhookSub.EmbedBuilder, EmbedBuilder, createWebhookClient,
+  cooldownSub.CooldownManager, CooldownManager, RateLimiter,
+  envSub.validateEnv, validateEnv, parseEnv,
+  cacheSub.Cache, Cache, memoize,
+  storeSub.JsonStore, JsonStore, createStore,
+  asyncUtilsSub.retry, retry, CircuitBreaker,
+  schedulerSub.parseCron, parseCron, createScheduler,
+  healthSub.createHealthServer, createHealthServer, MetricsRegistry,
+  lifecycleSub.createLifecycle, createLifecycle, watchMemory,
+  cryptoUtilsSub.encrypt, encrypt, decrypt, signToken,
+  validatorSub.ValidationError, v.object, ValidationError,
+  eventsSub.EventBus, EventBus, createEventBus,
+  timeSub.parseDuration, parseDuration, formatDuration,
+  httpSub.HttpError, createHttpClient, HttpError,
+  cliSub.ansi.bold, parseArgv, formatTable, ansi.red
+];
 
-console.log('ESM exports verified.');
+for (const fn of checks) {
+  assert.strictEqual(typeof fn, 'function');
+}
+
+console.log('ESM root + all 20 subpath default & named exports verified.');
