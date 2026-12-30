@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.1.0] - 2026-12-30
+
+### 10 Brand-New Zero-Dependency Tools (35 Modules Total!)
+- **`i18n`**: Multi-language localization engine with dot-notation keys, interpolation, pluralization (`zero`/`one`/`other`), regional fallback (`de-AT -> de -> en`), JSON directory loader, coverage report, and `forDiscord(interaction)` auto-binding.
+- **`economy`**: Full Economy (`wallet`, `bank`, atomic `transfer` with optional tax, `claimDaily` with streak bonuses, `buyItem`/inventory, leaderboards & ranks) + XP & Leveling Engine (`awardXp` with anti-spam cooldown, progress bars & automatic role rewards).
+- **`moderation`**: Per-guild `ModCaseManager` (auto-incrementing `#1`, `#2`, ..., edit/revoke, temp-punishment expiry, automatic warn escalation rules) + AutoMod `ContentFilter` (invites, blocked domains, leetspeak-normalized bad words, mass mentions, caps ratio, zalgo, duplicate spam).
+- **`tickets`**: `TicketManager` (open/claim/unclaim/close, max open per user, priority, categories) + XSS-safe Discord Dark-Mode **HTML** & **Markdown Transcript Generator** (`generateTranscript`).
+- **`giveaways`**: Cryptographically fair CSPRNG (`crypto.randomInt`) `GiveawayManager` with weighted entries, rerolls, due-giveaway checks, and bilingual Discord embed formatting.
+- **`templates`**: Injection-safe placeholder & template engine (`{user.mention}`, pipe filters, `{#if}`/`{#else}`/`{/if}`, `{#each}`) + `buildDiscordPlaceholders()` and admin template validation.
+- **`backup`**: Gzipped, SHA-256 checksum-verified, optionally AES-256-GCM encrypted `.cjbak` backup & restore manager with automatic retention pruning (ideal for Pterodactyl `data/` backups!).
+- **`webhooks-server`**: Incoming signed webhook verifiers for **GitHub** (`X-Hub-Signature-256`), **Stripe** (timestamped replay-safe HMAC), **Top.gg** votes, **Discord Ed25519 HTTP Interactions** (`crypto.verify`), and custom HMAC.
+- **`text`**: Fuzzy search (`levenshtein`, `fuzzySearch` for autocomplete & "Did you mean?"), LCS line-by-line `diffLines`/`formatDiff`, German-aware `slugify` (`ä->ae`, `ß->ss`), RFC-4180 `parseCsv`/`toCsv`, HTML escape/strip, `chunkArray`, `pick`, `omit`, `deepMerge`.
+- **`cards`**: Zero-dependency pure-SVG generator for Discord Rank Cards, Welcome Banners, Server Stats Cards, Dashboard Sparkline Charts, and Live Status Badges (no native `canvas`/C++ compilation on Pterodactyl!).
+- **CLI (`cordjet`)**: Added `cordjet backup`, `cordjet restore`, `cordjet diff`, and `cordjet badge`.
+
 ## [3.0.0] - 2026-12-27
 
 ### Rebranded to `cordjet`

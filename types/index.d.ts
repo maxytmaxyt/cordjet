@@ -9,7 +9,17 @@ import discordBot from './discord-bot';
 import discordAuth from './discord-auth';
 import dashboard from './dashboard';
 import webhook from './webhook';
+import webhooksServer from './webhooks-server';
 import cooldown from './cooldown';
+import i18n from './i18n';
+import economy from './economy';
+import moderation from './moderation';
+import tickets from './tickets';
+import giveaways from './giveaways';
+import templates from './templates';
+import backup from './backup';
+import text from './text';
+import cards from './cards';
 import env from './env';
 import cache from './cache';
 import store from './store';
@@ -36,7 +46,17 @@ export {
   discordAuth,
   dashboard,
   webhook,
+  webhooksServer,
   cooldown,
+  i18n,
+  economy,
+  moderation,
+  tickets,
+  giveaways,
+  templates,
+  backup,
+  text,
+  cards,
   env,
   cache,
   store,
@@ -81,7 +101,17 @@ declare const api: {
   discordAuth: typeof discordAuth;
   dashboard: typeof dashboard;
   webhook: typeof webhook;
+  webhooksServer: typeof webhooksServer;
   cooldown: typeof cooldown;
+  i18n: typeof i18n;
+  economy: typeof economy;
+  moderation: typeof moderation;
+  tickets: typeof tickets;
+  giveaways: typeof giveaways;
+  templates: typeof templates;
+  backup: typeof backup;
+  text: typeof text;
+  cards: typeof cards;
   env: typeof env;
   cache: typeof cache;
   store: typeof store;

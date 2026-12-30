@@ -1,7 +1,7 @@
 {
   "name": "cordjet",
-  "version": "3.0.0",
-  "description": "All-in-one zero-dependency Rapid Discord Bot, Vite 8 Web Dashboard & Pterodactyl Single-Port Toolkit: 25 modules (Discord OAuth2 + PKCE Auth, Vite SPA + Bot Dashboard Server with Live SSE & Audit Log, Declarative Slash Commands, Components V2, 1-Line Pagination/Confirm/Modals, Error Interpreter, Logger, Terminal, Runtime Checks, CLI).",
+  "version": "3.1.0",
+  "description": "All-in-one zero-dependency Rapid Discord Bot, Vite 8 Web Dashboard & Pterodactyl Single-Port Toolkit: 35 modules (Discord Bot Framework, Components V2, OAuth2 PKCE Auth, Vite+Pterodactyl Dashboard, i18n, Economy & Leveling, Moderation & AutoMod, Tickets & HTML Transcripts, CSPRNG Giveaways, Templates, Encrypted Backups, Signed Webhooks, Fuzzy/Diff/CSV Text, Zero-Dep SVG Cards, Logger, CLI).",
   "main": "./src/index.js",
   "module": "./esm/index.mjs",
   "types": "./types/index.d.ts",
@@ -17,162 +17,42 @@
     "url": "https://github.com/maxytmaxyt/cordjet/issues"
   },
   "exports": {
-    ".": {
-      "types": "./types/index.d.ts",
-      "import": "./esm/index.mjs",
-      "require": "./src/index.js",
-      "default": "./esm/index.mjs"
-    },
-    "./logger": {
-      "types": "./types/logger.d.ts",
-      "import": "./esm/logger.mjs",
-      "require": "./src/logger.js",
-      "default": "./esm/logger.mjs"
-    },
-    "./discord-errors": {
-      "types": "./types/discord-errors.d.ts",
-      "import": "./esm/discord-errors.mjs",
-      "require": "./src/discord-errors.js",
-      "default": "./esm/discord-errors.mjs"
-    },
-    "./terminal": {
-      "types": "./types/terminal.d.ts",
-      "import": "./esm/terminal.mjs",
-      "require": "./src/terminal.js",
-      "default": "./esm/terminal.mjs"
-    },
-    "./runtime-checks": {
-      "types": "./types/runtime-checks.d.ts",
-      "import": "./esm/runtime-checks.mjs",
-      "require": "./src/runtime-checks.js",
-      "default": "./esm/runtime-checks.mjs"
-    },
-    "./discord-utils": {
-      "types": "./types/discord-utils.d.ts",
-      "import": "./esm/discord-utils.mjs",
-      "require": "./src/discord-utils.js",
-      "default": "./esm/discord-utils.mjs"
-    },
-    "./discord-components": {
-      "types": "./types/discord-components.d.ts",
-      "import": "./esm/discord-components.mjs",
-      "require": "./src/discord-components.js",
-      "default": "./esm/discord-components.mjs"
-    },
-    "./discord-interactions": {
-      "types": "./types/discord-interactions.d.ts",
-      "import": "./esm/discord-interactions.mjs",
-      "require": "./src/discord-interactions.js",
-      "default": "./esm/discord-interactions.mjs"
-    },
-    "./discord-bot": {
-      "types": "./types/discord-bot.d.ts",
-      "import": "./esm/discord-bot.mjs",
-      "require": "./src/discord-bot.js",
-      "default": "./esm/discord-bot.mjs"
-    },
-    "./discord-auth": {
-      "types": "./types/discord-auth.d.ts",
-      "import": "./esm/discord-auth.mjs",
-      "require": "./src/discord-auth.js",
-      "default": "./esm/discord-auth.mjs"
-    },
-    "./dashboard": {
-      "types": "./types/dashboard.d.ts",
-      "import": "./esm/dashboard.mjs",
-      "require": "./src/dashboard.js",
-      "default": "./esm/dashboard.mjs"
-    },
-    "./webhook": {
-      "types": "./types/webhook.d.ts",
-      "import": "./esm/webhook.mjs",
-      "require": "./src/webhook.js",
-      "default": "./esm/webhook.mjs"
-    },
-    "./cooldown": {
-      "types": "./types/cooldown.d.ts",
-      "import": "./esm/cooldown.mjs",
-      "require": "./src/cooldown.js",
-      "default": "./esm/cooldown.mjs"
-    },
-    "./env": {
-      "types": "./types/env.d.ts",
-      "import": "./esm/env.mjs",
-      "require": "./src/env.js",
-      "default": "./esm/env.mjs"
-    },
-    "./cache": {
-      "types": "./types/cache.d.ts",
-      "import": "./esm/cache.mjs",
-      "require": "./src/cache.js",
-      "default": "./esm/cache.mjs"
-    },
-    "./store": {
-      "types": "./types/store.d.ts",
-      "import": "./esm/store.mjs",
-      "require": "./src/store.js",
-      "default": "./esm/store.mjs"
-    },
-    "./async-utils": {
-      "types": "./types/async-utils.d.ts",
-      "import": "./esm/async-utils.mjs",
-      "require": "./src/async-utils.js",
-      "default": "./esm/async-utils.mjs"
-    },
-    "./scheduler": {
-      "types": "./types/scheduler.d.ts",
-      "import": "./esm/scheduler.mjs",
-      "require": "./src/scheduler.js",
-      "default": "./esm/scheduler.mjs"
-    },
-    "./health": {
-      "types": "./types/health.d.ts",
-      "import": "./esm/health.mjs",
-      "require": "./src/health.js",
-      "default": "./esm/health.mjs"
-    },
-    "./lifecycle": {
-      "types": "./types/lifecycle.d.ts",
-      "import": "./esm/lifecycle.mjs",
-      "require": "./src/lifecycle.js",
-      "default": "./esm/lifecycle.mjs"
-    },
-    "./crypto-utils": {
-      "types": "./types/crypto-utils.d.ts",
-      "import": "./esm/crypto-utils.mjs",
-      "require": "./src/crypto-utils.js",
-      "default": "./esm/crypto-utils.mjs"
-    },
-    "./validator": {
-      "types": "./types/validator.d.ts",
-      "import": "./esm/validator.mjs",
-      "require": "./src/validator.js",
-      "default": "./esm/validator.mjs"
-    },
-    "./events": {
-      "types": "./types/events.d.ts",
-      "import": "./esm/events.mjs",
-      "require": "./src/events.js",
-      "default": "./esm/events.mjs"
-    },
-    "./time": {
-      "types": "./types/time.d.ts",
-      "import": "./esm/time.mjs",
-      "require": "./src/time.js",
-      "default": "./esm/time.mjs"
-    },
-    "./http": {
-      "types": "./types/http.d.ts",
-      "import": "./esm/http.mjs",
-      "require": "./src/http.js",
-      "default": "./esm/http.mjs"
-    },
-    "./cli": {
-      "types": "./types/cli.d.ts",
-      "import": "./esm/cli.mjs",
-      "require": "./src/cli.js",
-      "default": "./esm/cli.mjs"
-    },
+    ".": { "types": "./types/index.d.ts", "import": "./esm/index.mjs", "require": "./src/index.js", "default": "./esm/index.mjs" },
+    "./logger": { "types": "./types/logger.d.ts", "import": "./esm/logger.mjs", "require": "./src/logger.js", "default": "./esm/logger.mjs" },
+    "./discord-errors": { "types": "./types/discord-errors.d.ts", "import": "./esm/discord-errors.mjs", "require": "./src/discord-errors.js", "default": "./esm/discord-errors.mjs" },
+    "./terminal": { "types": "./types/terminal.d.ts", "import": "./esm/terminal.mjs", "require": "./src/terminal.js", "default": "./esm/terminal.mjs" },
+    "./runtime-checks": { "types": "./types/runtime-checks.d.ts", "import": "./esm/runtime-checks.mjs", "require": "./src/runtime-checks.js", "default": "./esm/runtime-checks.mjs" },
+    "./discord-utils": { "types": "./types/discord-utils.d.ts", "import": "./esm/discord-utils.mjs", "require": "./src/discord-utils.js", "default": "./esm/discord-utils.mjs" },
+    "./discord-components": { "types": "./types/discord-components.d.ts", "import": "./esm/discord-components.mjs", "require": "./src/discord-components.js", "default": "./esm/discord-components.mjs" },
+    "./discord-interactions": { "types": "./types/discord-interactions.d.ts", "import": "./esm/discord-interactions.mjs", "require": "./src/discord-interactions.js", "default": "./esm/discord-interactions.mjs" },
+    "./discord-bot": { "types": "./types/discord-bot.d.ts", "import": "./esm/discord-bot.mjs", "require": "./src/discord-bot.js", "default": "./esm/discord-bot.mjs" },
+    "./discord-auth": { "types": "./types/discord-auth.d.ts", "import": "./esm/discord-auth.mjs", "require": "./src/discord-auth.js", "default": "./esm/discord-auth.mjs" },
+    "./dashboard": { "types": "./types/dashboard.d.ts", "import": "./esm/dashboard.mjs", "require": "./src/dashboard.js", "default": "./esm/dashboard.mjs" },
+    "./webhook": { "types": "./types/webhook.d.ts", "import": "./esm/webhook.mjs", "require": "./src/webhook.js", "default": "./esm/webhook.mjs" },
+    "./webhooks-server": { "types": "./types/webhooks-server.d.ts", "import": "./esm/webhooks-server.mjs", "require": "./src/webhooks-server.js", "default": "./esm/webhooks-server.mjs" },
+    "./cooldown": { "types": "./types/cooldown.d.ts", "import": "./esm/cooldown.mjs", "require": "./src/cooldown.js", "default": "./esm/cooldown.mjs" },
+    "./i18n": { "types": "./types/i18n.d.ts", "import": "./esm/i18n.mjs", "require": "./src/i18n.js", "default": "./esm/i18n.mjs" },
+    "./economy": { "types": "./types/economy.d.ts", "import": "./esm/economy.mjs", "require": "./src/economy.js", "default": "./esm/economy.mjs" },
+    "./moderation": { "types": "./types/moderation.d.ts", "import": "./esm/moderation.mjs", "require": "./src/moderation.js", "default": "./esm/moderation.mjs" },
+    "./tickets": { "types": "./types/tickets.d.ts", "import": "./esm/tickets.mjs", "require": "./src/tickets.js", "default": "./esm/tickets.mjs" },
+    "./giveaways": { "types": "./types/giveaways.d.ts", "import": "./esm/giveaways.mjs", "require": "./src/giveaways.js", "default": "./esm/giveaways.mjs" },
+    "./templates": { "types": "./types/templates.d.ts", "import": "./esm/templates.mjs", "require": "./src/templates.js", "default": "./esm/templates.mjs" },
+    "./backup": { "types": "./types/backup.d.ts", "import": "./esm/backup.mjs", "require": "./src/backup.js", "default": "./esm/backup.mjs" },
+    "./text": { "types": "./types/text.d.ts", "import": "./esm/text.mjs", "require": "./src/text.js", "default": "./esm/text.mjs" },
+    "./cards": { "types": "./types/cards.d.ts", "import": "./esm/cards.mjs", "require": "./src/cards.js", "default": "./esm/cards.mjs" },
+    "./env": { "types": "./types/env.d.ts", "import": "./esm/env.mjs", "require": "./src/env.js", "default": "./esm/env.mjs" },
+    "./cache": { "types": "./types/cache.d.ts", "import": "./esm/cache.mjs", "require": "./src/cache.js", "default": "./esm/cache.mjs" },
+    "./store": { "types": "./types/store.d.ts", "import": "./esm/store.mjs", "require": "./src/store.js", "default": "./esm/store.mjs" },
+    "./async-utils": { "types": "./types/async-utils.d.ts", "import": "./esm/async-utils.mjs", "require": "./src/async-utils.js", "default": "./esm/async-utils.mjs" },
+    "./scheduler": { "types": "./types/scheduler.d.ts", "import": "./esm/scheduler.mjs", "require": "./src/scheduler.js", "default": "./esm/scheduler.mjs" },
+    "./health": { "types": "./types/health.d.ts", "import": "./esm/health.mjs", "require": "./src/health.js", "default": "./esm/health.mjs" },
+    "./lifecycle": { "types": "./types/lifecycle.d.ts", "import": "./esm/lifecycle.mjs", "require": "./src/lifecycle.js", "default": "./esm/lifecycle.mjs" },
+    "./crypto-utils": { "types": "./types/crypto-utils.d.ts", "import": "./esm/crypto-utils.mjs", "require": "./src/crypto-utils.js", "default": "./esm/crypto-utils.mjs" },
+    "./validator": { "types": "./types/validator.d.ts", "import": "./esm/validator.mjs", "require": "./src/validator.js", "default": "./esm/validator.mjs" },
+    "./events": { "types": "./types/events.d.ts", "import": "./esm/events.mjs", "require": "./src/events.js", "default": "./esm/events.mjs" },
+    "./time": { "types": "./types/time.d.ts", "import": "./esm/time.mjs", "require": "./src/time.js", "default": "./esm/time.mjs" },
+    "./http": { "types": "./types/http.d.ts", "import": "./esm/http.mjs", "require": "./src/http.js", "default": "./esm/http.mjs" },
+    "./cli": { "types": "./types/cli.d.ts", "import": "./esm/cli.mjs", "require": "./src/cli.js", "default": "./esm/cli.mjs" },
     "./package.json": "./package.json"
   },
   "typesVersions": {
@@ -188,7 +68,17 @@
       "discord-auth": ["./types/discord-auth.d.ts"],
       "dashboard": ["./types/dashboard.d.ts"],
       "webhook": ["./types/webhook.d.ts"],
+      "webhooks-server": ["./types/webhooks-server.d.ts"],
       "cooldown": ["./types/cooldown.d.ts"],
+      "i18n": ["./types/i18n.d.ts"],
+      "economy": ["./types/economy.d.ts"],
+      "moderation": ["./types/moderation.d.ts"],
+      "tickets": ["./types/tickets.d.ts"],
+      "giveaways": ["./types/giveaways.d.ts"],
+      "templates": ["./types/templates.d.ts"],
+      "backup": ["./types/backup.d.ts"],
+      "text": ["./types/text.d.ts"],
+      "cards": ["./types/cards.d.ts"],
       "env": ["./types/env.d.ts"],
       "cache": ["./types/cache.d.ts"],
       "store": ["./types/store.d.ts"],
@@ -245,27 +135,20 @@
     "vite",
     "slash-commands",
     "components-v2",
-    "pagination",
-    "modals",
-    "error-handler",
-    "discord-errors",
-    "webhook",
-    "snowflake",
+    "i18n",
+    "economy",
+    "leveling",
+    "moderation",
+    "automod",
+    "tickets",
+    "transcripts",
+    "giveaways",
+    "templates",
+    "backup",
+    "webhooks",
+    "svg-cards",
+    "fuzzy-search",
     "logger",
-    "terminal",
-    "runtime-checks",
-    "env",
-    "cache",
-    "json-store",
-    "rate-limiter",
-    "cooldown",
-    "retry",
-    "cron",
-    "health-check",
-    "validator",
-    "crypto",
-    "event-bus",
-    "http-client",
     "cli",
     "zero-dependency",
     "esm",

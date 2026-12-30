@@ -15,7 +15,17 @@ const SUBPATHS = [
   ['discord-auth', 'createDiscordAuth'],
   ['dashboard', 'createDashboardServer'],
   ['webhook', 'createWebhookClient'],
+  ['webhooks-server', 'verifyDiscordInteractionSignature'],
   ['cooldown', 'createCooldownManager'],
+  ['i18n', 'createI18n'],
+  ['economy', 'createEconomy'],
+  ['moderation', 'createModCaseManager'],
+  ['tickets', 'createTicketManager'],
+  ['giveaways', 'createGiveawayManager'],
+  ['templates', 'renderTemplate'],
+  ['backup', 'createBackup'],
+  ['text', 'fuzzySearch'],
+  ['cards', 'renderRankCard'],
   ['env', 'validateEnv'],
   ['cache', 'createCache'],
   ['store', 'createStore'],
@@ -32,11 +42,16 @@ const SUBPATHS = [
 ];
 
 assert.strictEqual(typeof pkg.startAll, 'function');
-assert.strictEqual(typeof pkg.discordComponents.container, 'function');
-assert.strictEqual(typeof pkg.discordInteractions.confirm, 'function');
-assert.strictEqual(typeof pkg.discordBot.defineCommand, 'function');
-assert.strictEqual(typeof pkg.discordAuth.createDiscordAuth, 'function');
-assert.strictEqual(typeof pkg.dashboard.startBotWithDashboard, 'function');
+assert.strictEqual(typeof pkg.i18n.createI18n, 'function');
+assert.strictEqual(typeof pkg.economy.createLeveling, 'function');
+assert.strictEqual(typeof pkg.moderation.createContentFilter, 'function');
+assert.strictEqual(typeof pkg.tickets.generateTranscript, 'function');
+assert.strictEqual(typeof pkg.giveaways.createGiveawayManager, 'function');
+assert.strictEqual(typeof pkg.templates.buildDiscordPlaceholders, 'function');
+assert.strictEqual(typeof pkg.backup.createBackup, 'function');
+assert.strictEqual(typeof pkg.webhooksServer.verifyGitHubSignature, 'function');
+assert.strictEqual(typeof pkg.text.fuzzySearch, 'function');
+assert.strictEqual(typeof pkg.cards.renderRankCard, 'function');
 
 for (const [subpath, member] of SUBPATHS) {
   const mod = require(`cordjet/${subpath}`);

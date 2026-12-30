@@ -249,7 +249,7 @@ describe('cli module & cordjet binary', () => {
     const binPath = path.resolve(__dirname, '..', 'bin', 'cordjet.js');
     const runCli = (args) => execFileSync(process.execPath, [binPath, ...args], { encoding: 'utf8' });
 
-    assert.equal(runCli(['--version']).trim(), '3.0.0');
+    assert.equal(runCli(['--version']).trim(), '3.1.0');
 
     const errJson = JSON.parse(runCli(['discord-error', '50013', '--lang', 'de', '--json']));
     assert.equal(errJson.code, 50013);

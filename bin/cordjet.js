@@ -25,6 +25,10 @@ function printHelp() {
     '  cron <expr> [--count 5]                 Preview upcoming Cron schedule runs',
     '  token [--bytes 32] [--uuid]             Generate a secure random token or UUID',
     '  hash <text> [--alg sha256]              Compute cryptographic hash',
+    '  backup <paths...> [--out ./backups]     Create a gzipped SHA-256 verified backup (.cjbak)',
+    '  restore <archive> [--to ./restored]     Verify & restore a .cjbak backup archive',
+    '  diff <fileA> <fileB>                    Show clean line-by-line diff of two files',
+    '  badge <label> <value> [--color 57F287]  Generate a crisp SVG status badge',
     '  terminal                                Launch the interactive dev terminal'
   ], { title: 'CORDJET CLI', borderColor: 'cyan' }));
 }
@@ -899,6 +903,79 @@ function main() {
         return;
       }
       console.log(tools.cryptoUtils.hash(text, flags.alg || 'sha256'));
+      break;
+    }
+
+    case 'backup': {
+      const sources = positionals.slice(1);
+      if (sources.length === 0) {
+        console.error('Usage: cordjet backup <paths...> [--out ./backups] [--prefix backup] [--key <secret>] [--keep 7]');
+        process.exitCode = 1;
+        return;
+      }
+      const res = tools.backup.createBackup({
+        sources,
+        outputDir: flags.out || './backups',
+        prefix: flags.prefix || 'backup',
+        encryptKey: flags.key || undefined,
+        retentionCount: flags.keep ? Number.parseInt(flags.keep, 10) : undefined
+      });
+      if (flags.json) {
+        console.log(JSON.stringify(res, null, 2));
+      } else {
+        console.log(formatBox(formatKeyValue({
+          Archive: res.archivePath,
+          Files: res.fileCount,
+          Compressed: res.compressedFormatted,
+          Encrypted: res.encrypted ? 'Yes (AES-256-GCM)' : 'No'
+        }), { title: 'BACKUP CREATED', borderColor: 'green' }));
+      }
+      break;
+    }
+
+    case 'restore': {
+      const archive = positionals[1];
+      if (!archive) {
+        console.error('Usage: cordjet restore <archive.cjbak> [--to ./restored] [--key <secret>]');
+        process.exitCode = 1;
+        return;
+      }
+      const res = tools.backup.restoreBackup(archive, {
+        targetDir: flags.to || './restored',
+        encryptKey: flags.key || undefined
+      });
+      if (flags.json) {
+        console.log(JSON.stringify(res, null, 2));
+      } else {
+        console.log(formatBox([
+          `Restored ${res.restored.length} file(s) to ${res.targetDir}`,
+          ...res.restored.slice(0, 15).map((f) => `  ✓ ${f}`)
+        ], { title: 'BACKUP RESTORED', borderColor: 'cyan' }));
+      }
+      break;
+    }
+
+    case 'diff': {
+      const [fileA, fileB] = positionals.slice(1);
+      if (!fileA || !fileB) {
+        console.error('Usage: cordjet diff <fileA> <fileB>');
+        process.exitCode = 1;
+        return;
+      }
+      const a = fs.readFileSync(path.resolve(fileA), 'utf8');
+      const b = fs.readFileSync(path.resolve(fileB), 'utf8');
+      console.log(tools.text.formatDiff(a, b));
+      break;
+    }
+
+    case 'badge': {
+      const [label, value] = positionals.slice(1);
+      if (!label || !value) {
+        console.error('Usage: cordjet badge <label> <value> [--color 57F287]');
+        process.exitCode = 1;
+        return;
+      }
+      console.log(tools.cards.renderBadge({ label, value, color: flags.color || '#57F287' }));
       break;
     }
 

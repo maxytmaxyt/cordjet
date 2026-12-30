@@ -11,7 +11,17 @@ const discordBot = require('./discord-bot.js');
 const discordAuth = require('./discord-auth.js');
 const dashboard = require('./dashboard.js');
 const webhook = require('./webhook.js');
+const webhooksServer = require('./webhooks-server.js');
 const cooldown = require('./cooldown.js');
+const i18n = require('./i18n.js');
+const economy = require('./economy.js');
+const moderation = require('./moderation.js');
+const tickets = require('./tickets.js');
+const giveaways = require('./giveaways.js');
+const templates = require('./templates.js');
+const backup = require('./backup.js');
+const text = require('./text.js');
+const cards = require('./cards.js');
 const env = require('./env.js');
 const cache = require('./cache.js');
 const store = require('./store.js');
@@ -57,7 +67,7 @@ function startAll(options = {}) {
     }, { priority: -10 });
   }
 
-  logger.success('All systems (Error-Translator, Terminal, Logger, Bot & Dashboard Toolkit) active.', 'INIT');
+  logger.success('All systems (cordjet 35-module Discord Bot, Dashboard & Node Toolkit) active.', 'INIT');
 
   return {
     report,
@@ -84,7 +94,17 @@ module.exports = {
   discordAuth,
   dashboard,
   webhook,
+  webhooksServer,
   cooldown,
+  i18n,
+  economy,
+  moderation,
+  tickets,
+  giveaways,
+  templates,
+  backup,
+  text,
+  cards,
   env,
   cache,
   store,

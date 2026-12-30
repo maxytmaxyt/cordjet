@@ -1,0 +1,32 @@
+export function slugify(input: string, options?: { separator?: string; maxLength?: number }): string;
+export function levenshtein(a: string, b: string): number;
+export function fuzzySearch<T>(query: string, items: Iterable<T>, options?: { keys?: string[]; threshold?: number; limit?: number }): Array<{ item: T; score: number }>;
+export function diffLines(oldText: string, newText: string): Array<{ type: 'same' | 'added' | 'removed'; line: string }>;
+export function formatDiff(oldText: string, newText: string): string;
+export function parseCsv(csvText: string, options?: { delimiter?: string; headers?: boolean }): Array<Record<string, string> | string[]>;
+export function toCsv(rows: Array<Record<string, unknown>>, options?: { columns?: string[]; delimiter?: string }): string;
+export function escapeHtml(str: string): string;
+export function stripHtml(str: string): string;
+export function wordCount(str: string): number;
+export function chunkArray<T>(arr: Iterable<T>, size: number): T[][];
+export function pick<T extends Record<string, unknown>, K extends keyof T>(obj: T, keys: K[]): Pick<T, K>;
+export function omit<T extends Record<string, unknown>, K extends keyof T>(obj: T, keys: K[]): Omit<T, K>;
+export function deepMerge<T extends Record<string, unknown>>(target: T, ...sources: Array<Record<string, unknown>>): Record<string, unknown>;
+
+declare const text: {
+  slugify: typeof slugify;
+  levenshtein: typeof levenshtein;
+  fuzzySearch: typeof fuzzySearch;
+  diffLines: typeof diffLines;
+  formatDiff: typeof formatDiff;
+  parseCsv: typeof parseCsv;
+  toCsv: typeof toCsv;
+  escapeHtml: typeof escapeHtml;
+  stripHtml: typeof stripHtml;
+  wordCount: typeof wordCount;
+  chunkArray: typeof chunkArray;
+  pick: typeof pick;
+  omit: typeof omit;
+  deepMerge: typeof deepMerge;
+};
+export default text;

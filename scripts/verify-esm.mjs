@@ -11,7 +11,17 @@ import pkg, {
   discordAuth,
   dashboard,
   webhook,
+  webhooksServer,
   cooldown,
+  i18n,
+  economy,
+  moderation,
+  tickets,
+  giveaways,
+  templates,
+  backup,
+  text,
+  cards,
   env,
   cache,
   store,
@@ -39,7 +49,17 @@ import discordBotSub, { defineCommand, defineEvent, deployCommands, createBot } 
 import discordAuthSub, { createDiscordAuth, generatePkcePair } from 'cordjet/discord-auth';
 import dashboardSub, { createDashboardServer, startBotWithDashboard, detectHostingEnv } from 'cordjet/dashboard';
 import webhookSub, { EmbedBuilder, createWebhookClient } from 'cordjet/webhook';
+import webhooksServerSub, { verifyGitHubSignature, verifyStripeSignature, verifyDiscordInteractionSignature } from 'cordjet/webhooks-server';
 import cooldownSub, { CooldownManager, RateLimiter } from 'cordjet/cooldown';
+import i18nSub, { createI18n, I18n } from 'cordjet/i18n';
+import economySub, { createEconomy, createLeveling } from 'cordjet/economy';
+import moderationSub, { createModCaseManager, createContentFilter } from 'cordjet/moderation';
+import ticketsSub, { createTicketManager, generateTranscript } from 'cordjet/tickets';
+import giveawaysSub, { createGiveawayManager, pickWeightedWinners } from 'cordjet/giveaways';
+import templatesSub, { renderTemplate, buildDiscordPlaceholders } from 'cordjet/templates';
+import backupSub, { createBackup, verifyBackup, restoreBackup } from 'cordjet/backup';
+import textSub, { fuzzySearch, formatDiff, parseCsv, slugify } from 'cordjet/text';
+import cardsSub, { renderRankCard, renderWelcomeCard, renderSparkline, renderBadge } from 'cordjet/cards';
 import envSub, { validateEnv, parseEnv } from 'cordjet/env';
 import cacheSub, { Cache, memoize } from 'cordjet/cache';
 import storeSub, { JsonStore, createStore } from 'cordjet/store';
@@ -59,10 +79,13 @@ const checks = [
   runtimeChecks.runRuntimeChecks, discordUtils.parseSnowflake,
   discordComponents.v2Message, discordInteractions.confirm, discordBot.createBot,
   discordAuth.createDiscordAuth, dashboard.createDashboardServer,
-  webhook.EmbedBuilder, cooldown.CooldownManager, env.validateEnv, cache.Cache,
-  store.JsonStore, asyncUtils.retry, scheduler.parseCron, health.createHealthServer,
-  lifecycle.createLifecycle, cryptoUtils.encrypt, validator.v.string, events.createEventBus,
-  time.parseDuration, http.createHttpClient, cli.formatTable,
+  webhook.EmbedBuilder, webhooksServer.verifyGitHubSignature, cooldown.CooldownManager,
+  i18n.createI18n, economy.createEconomy, moderation.createContentFilter,
+  tickets.generateTranscript, giveaways.createGiveawayManager, templates.renderTemplate,
+  backup.createBackup, text.fuzzySearch, cards.renderRankCard,
+  env.validateEnv, cache.Cache, store.JsonStore, asyncUtils.retry, scheduler.parseCron,
+  health.createHealthServer, lifecycle.createLifecycle, cryptoUtils.encrypt,
+  validator.v.string, events.createEventBus, time.parseDuration, http.createHttpClient, cli.formatTable,
   loggerSub.info, info, createLogger,
   discordErrorSub.logFriendlyError, logFriendlyError, explainError,
   terminalSub.initTerminal, initTerminal,
@@ -74,7 +97,17 @@ const checks = [
   discordAuthSub.createDiscordAuth, createDiscordAuth, generatePkcePair,
   dashboardSub.createDashboardServer, createDashboardServer, startBotWithDashboard, detectHostingEnv,
   webhookSub.EmbedBuilder, EmbedBuilder, createWebhookClient,
+  webhooksServerSub.verifyGitHubSignature, verifyGitHubSignature, verifyStripeSignature, verifyDiscordInteractionSignature,
   cooldownSub.CooldownManager, CooldownManager, RateLimiter,
+  i18nSub.createI18n, createI18n, I18n,
+  economySub.createEconomy, createEconomy, createLeveling,
+  moderationSub.createModCaseManager, createModCaseManager, createContentFilter,
+  ticketsSub.generateTranscript, createTicketManager, generateTranscript,
+  giveawaysSub.createGiveawayManager, createGiveawayManager, pickWeightedWinners,
+  templatesSub.renderTemplate, renderTemplate, buildDiscordPlaceholders,
+  backupSub.createBackup, createBackup, verifyBackup, restoreBackup,
+  textSub.fuzzySearch, fuzzySearch, formatDiff, parseCsv, slugify,
+  cardsSub.renderRankCard, renderRankCard, renderWelcomeCard, renderSparkline, renderBadge,
   envSub.validateEnv, validateEnv, parseEnv,
   cacheSub.Cache, Cache, memoize,
   storeSub.JsonStore, JsonStore, createStore,
@@ -94,4 +127,4 @@ for (const fn of checks) {
   assert.strictEqual(typeof fn, 'function');
 }
 
-console.log('ESM root + all 25 subpath default & named exports verified.');
+console.log('ESM root + all 35 subpath default & named exports verified.');
